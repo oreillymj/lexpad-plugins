@@ -73,3 +73,8 @@ branch of the `notepad-plus-plus` repository under the same GitHub account: it m
 installs it and checks every plugin loads, then builds a Fedora RPM. After changing the plugins,
 update the submodule in that branch (`git -C linux/plugins pull && git add linux/plugins`) so its
 packages include the change.
+
+## Licence
+
+Each plugin keeps its own licence; the port's own files are GPL-3.0-or-later. [LICENCE.md](LICENCE.md)
+lists every plugin, its authors and licence, and the libraries built into them.
