@@ -56,8 +56,9 @@ rm -f CMyPropertyGridCtrl.* MSXMLHelper.cpp MSXMLWrapper.cpp DebugDlg.* HowtoUse
 # the plugin's own copies of the Notepad++/Scintilla headers -> the SDK's current ones
 rm -f PluginInterface.h Notepad_plus_msgs.h menuCmdID.h Scintilla.h Sci_Position.h
 
-INC="-I. -IQuickXmlLib/QuickXml/src -ISimpleXmlLib/SimpleXml/src -IStringXmlLib/StringXml/src \
-	-I$XML_PREFIX/include/libxml2 -I$XML_PREFIX/include"
+INC="-I. -IQuickXmlLib/QuickXml/src -ISimpleXmlLib/SimpleXml/src -IStringXmlLib/StringXml/src"
+# the bundled libxml2/libxslt headers, ahead of a system copy that GTK's flags may point to
+EXTRA_INCLUDES="-I$XML_PREFIX/include/libxml2 -I$XML_PREFIX/include"
 EXTRA_CXXFLAGS="$INC -include linux_prelude.h -DLIBXML_STATIC -DLIBXSLT_STATIC -DLIBEXSLT_STATIC \
 	-Wno-sign-compare -Wno-unused-variable -Wno-conversion-null -Wno-format -Wno-reorder -Wno-parentheses \
 	-Wno-unused-but-set-variable -Wno-misleading-indentation"

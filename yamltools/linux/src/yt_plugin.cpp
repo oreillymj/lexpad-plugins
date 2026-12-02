@@ -12,6 +12,7 @@
 #include "yaml_lint.h"
 #include "k8s.h"
 #include "yaml_tidy.h"
+#include <algorithm>
 #include <cstring>
 #include <string>
 #include <vector>

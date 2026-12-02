@@ -105,6 +105,8 @@ up_to_date() {
 }
 
 # compile <obj-dir> <sources...>  -> sets OBJS (compiled in parallel)
+# EXTRA_INCLUDES (-I...) are searched before the SDK's and GTK's include directories;
+# EXTRA_CXXFLAGS / EXTRA_CFLAGS come after the common flags.
 compile() {
 	local objdir=$1; shift
 	mkdir -p "$objdir"
@@ -114,8 +116,8 @@ compile() {
 		obj="$objdir/$(echo "$src" | sed 's#^\./##; s#/#_#g').o"
 		OBJS+=("$obj")
 		case "$src" in
-			*.c) $CC $PLUGIN_CFLAGS ${EXTRA_CFLAGS:-} -c "$src" -o "$obj" & ;;
-			*) $CXX $PLUGIN_CXXFLAGS ${EXTRA_CXXFLAGS:-} -c "$src" -o "$obj" & ;;
+			*.c) $CC ${EXTRA_INCLUDES:-} $PLUGIN_CFLAGS ${EXTRA_CFLAGS:-} -c "$src" -o "$obj" & ;;
+			*) $CXX ${EXTRA_INCLUDES:-} $PLUGIN_CXXFLAGS ${EXTRA_CXXFLAGS:-} -c "$src" -o "$obj" & ;;
 		esac
 		pids+=($!)
 		running=$((running + 1))

@@ -67,3 +67,9 @@ Outside a notepad-plus-plus checkout, set `NPP_LINUX` to one's `linux/` folder (
 
 `copyright` holds the plugins' licence paragraphs; the editor's package build appends them to
 its own when it bundles the plugins.
+
+The `Build` workflow (`.github/workflows/build.yml`) builds each commit into the `linux-port`
+branch of the `notepad-plus-plus` repository under the same GitHub account: it makes the `.deb`,
+installs it and checks every plugin loads, then builds a Fedora RPM. After changing the plugins,
+update the submodule in that branch (`git -C linux/plugins pull && git add linux/plugins`) so its
+packages include the change.

@@ -1,0 +1,60 @@
+name: Build
+
+# Builds these plugins into Notepad++ for Linux: checks out the linux-port branch of the
+# notepad-plus-plus repository under the same account, puts this commit in its linux/plugins
+# (instead of the commit the submodule points to) and builds the all-in-one .deb and a Fedora RPM.
+# The released packages come from the notepad-plus-plus repository (Linux_packages workflow).
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  NPP_REPOSITORY: ${{ github.repository_owner }}/notepad-plus-plus
+  NPP_BRANCH: linux-port
+  BUILD_DEPS: build-essential pkg-config libgtk-3-dev imagemagick git cmake libpcre2-dev patch
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+    - name: Checkout Notepad++ for Linux
+      uses: actions/checkout@v7
+      with:
+        repository: ${{ env.NPP_REPOSITORY }}
+        ref: ${{ env.NPP_BRANCH }}
+
+    - name: Checkout these plugins as linux/plugins
+      uses: actions/checkout@v7
+      with:
+        path: linux/plugins
+
+    - name: Install build dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends $BUILD_DEPS rpm
+
+    - name: Build the editor with the plugins, and the .deb
+      run: JOBS=$(nproc) linux/build.sh --with-plugins deb
+
+    - name: Install the .deb and check every plugin loads
+      run: |
+        sudo apt-get install -y --no-install-recommends xvfb ./linux/build/*.deb
+        packaged=$(dpkg-deb --contents linux/build/*.deb | grep -c '\.so$')
+        xvfb-run -a sh -c 'NPP_DEBUG=1 timeout 10 notepad++' > run.log 2>&1 || true
+        grep '^plugin:' run.log || true
+        loaded=$(grep -c '^plugin:' run.log || true)
+        echo "plugins packaged: $packaged, loaded: $loaded"
+        [ "$loaded" -eq "$packaged" ] && [ "$packaged" -gt 0 ] || { cat run.log; exit 1; }
+
+    - name: Build the RPM in Fedora
+      run: JOBS=$(nproc) linux/build.sh --with-plugins rpm fedora:latest
+
+    - name: Archive the packages
+      uses: actions/upload-artifact@v7
+      with:
+        name: notepadpp-linux-packages
+        path: |
+          linux/build/*.deb
+          linux/build/rpm/*.rpm

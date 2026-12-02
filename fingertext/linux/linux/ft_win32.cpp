@@ -237,7 +237,11 @@ bool ft_http_to_file(const wchar_t* server, const wchar_t* request, const wchar_
 	gint status = 1;
 	bool ok = g_spawn_sync(nullptr, (gchar**)argv, nullptr, G_SPAWN_SEARCH_PATH | G_SPAWN_STDOUT_TO_DEV_NULL | G_SPAWN_STDERR_TO_DEV_NULL,
 	                       nullptr, nullptr, nullptr, nullptr, &status, nullptr);
+#if GLIB_CHECK_VERSION(2, 70, 0)
 	return ok && g_spawn_check_wait_status(status, nullptr);
+#else
+	return ok && g_spawn_check_exit_status(status, nullptr);   // the same call before GLib 2.70
+#endif
 }
 
 bool ft_default_package(std::string& text)
