@@ -1,0 +1,35 @@
+--- a/src/LibGit2/LibGit2Helper.cpp	2026-11-30 13:16:06.657522853 +0000
++++ b/src/LibGit2/LibGit2Helper.cpp	2026-11-30 13:16:06.690522882 +0000
+@@ -33,6 +33,9 @@
+ 
+ inline std::wstring getDllPath()
+ {
++#ifdef NPP_LINUX
++	return findSystemLibrary("libgit2.so");
++#endif
+ 	std::wstring dll = getPluginsHomePath();
+ 	if (dll.empty())
+ 		return dll;
+--- a/src/SQLite/SqliteHelper.cpp	2026-11-30 13:16:06.667522862 +0000
++++ b/src/SQLite/SqliteHelper.cpp	2026-11-30 13:16:06.698522889 +0000
+@@ -26,6 +26,10 @@
+ #include "SqliteHelper.h"
+ #include "NppHelpers.h"
+ #include "Tools.h"
++#ifdef NPP_LINUX
++#include "SqliteLinux.h" // the *16 (UTF-16) entry points are wrapped for wchar_t (UTF-32) strings
++#define GetProcAddress sqliteProc
++#endif
+ 
+ 
+ PSQLVERSION			sqlite3_libversion;
+@@ -42,6 +46,9 @@
+ 
+ inline std::wstring getDllPath()
+ {
++#ifdef NPP_LINUX
++	return findSystemLibrary("libsqlite3.so");
++#endif
+ 	std::wstring dll = getPluginsHomePath();
+ 	if (dll.empty())
+ 		return dll;

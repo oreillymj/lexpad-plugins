@@ -1,0 +1,42 @@
+--- a/src/Tools.cpp	2026-11-30 13:16:06.603522805 +0000
++++ b/src/Tools.cpp	2026-11-30 13:16:06.684522877 +0000
+@@ -18,7 +18,9 @@
+  */
+ 
+ #include "Tools.h"
++#ifndef NPP_LINUX
+ #include <shobjidl.h>
++#endif
+ 
+ 
+ // Initialize array of round constants:
+@@ -279,6 +281,7 @@
+ }
+ 
+ 
++#ifndef NPP_LINUX // clipboard: GTK versions in ToolsLinux.cpp
+ std::vector<wchar_t> getFromClipboard(bool addLeadingNewLine)
+ {
+ 	std::vector<wchar_t> content;
+@@ -363,6 +366,7 @@
+ 
+ 	return true;
+ }
++#endif // NPP_LINUX
+ 
+ 
+ void toLowerCase(std::vector<char>& text, int codepage)
+@@ -418,6 +422,7 @@
+ }
+ 
+ 
++#ifndef NPP_LINUX // dialog text/font helpers and file dialogs: GTK versions in ToolsLinux.cpp
+ void updateDlgCtrlTxt(HWND hDlgWnd, int ctrlId, const wchar_t* txt, bool isCheckBox)
+ {
+ 	if (hDlgWnd == nullptr)
+@@ -669,3 +674,5 @@
+ 
+ 	return fn;
+ }
++
++#endif // NPP_LINUX

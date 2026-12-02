@@ -1,0 +1,213 @@
+--- a/src/dllmain.cpp
++++ b/src/dllmain.cpp
+@@ -9,6 +9,7 @@
+ #include "parquet_tools.h"
+ #include "settings.h"
+ #include "resource.h"
++#include <npp_linux.h>   // Notepad++ for Linux: NPPM_LINUX_MENUITEM
+ 
+ // ─── Notepad++ / Scintilla ABI (only what this plugin uses) ──────────────────
+ 
+@@ -338,7 +339,7 @@
+     wchar_t here[MAX_PATH] = {};
+     GetModuleFileNameW(g_module, here, MAX_PATH);
+     std::wstring dir = here;
+-    dir = dir.substr(0, dir.find_last_of(L'\\'));
++    dir = dir.substr(0, dir.find_last_of(L"\\/"));
+     std::wstring duck = parquet::find_duckdb(g_settings.duckdb_path, dir);
+     if (duck.empty())
+         msg(L"duckdb.exe niet gevonden. Zet 'm op je PATH of naast de plugin "
+@@ -445,116 +446,68 @@
+ static void cmd_help() {
+     wchar_t path[MAX_PATH] = {};
+     GetModuleFileNameW(g_module, path, MAX_PATH);
+-    wchar_t* slash = wcsrchr(path, L'\\');
++    wchar_t* slash = wcsrchr(path, L'/');
++    if (!slash) slash = wcsrchr(path, L'\\');
+     if (!slash) return;
+     wcscpy_s(slash + 1, MAX_PATH - (slash + 1 - path), L"help.txt");
+     SendMessage(g_npp._nppHandle, NPPM_DOOPEN, 0, (LPARAM)path);
+ }
+ 
+-// ─── menu construction ─────────────────────────────────────────────────────
++// ─── menu construction (Notepad++ for Linux) ────────────────────────────────
+ //
+-// Notepad++ builds one flat menu from g_funcs. Once, at NPPN_READY, we tear
+-// the flat items out and re-insert them grouped: YAML / JSON / CSV / Parquet /
+-// Format on Save. Indices below match the g_funcs slot map further up.
+-
+-static HMENU find_my_menu() {
+-    HMENU bar = GetMenu(g_npp._nppHandle);
+-    if (!bar) return nullptr;
+-    for (int i = GetMenuItemCount(bar) - 1; i >= 0; --i) {
+-        HMENU top = GetSubMenu(bar, i);
+-        if (!top) continue;
+-        for (int j = 0; j < GetMenuItemCount(top); ++j) {
+-            wchar_t buf[128] = {};
+-            GetMenuStringW(top, j, buf, 128, MF_BYPOSITION);
+-            if (_wcsicmp(buf, L"Datamodder File Tools") == 0) return GetSubMenu(top, j);
+-        }
+-    }
+-    return nullptr;
+-}
+-
+-static void build_all_submenus(HMENU hMine) {
+-    UINT id_validate = g_funcs[2]._cmdID;
+-    UINT id_y2j = g_funcs[3]._cmdID, id_y2c = g_funcs[4]._cmdID, id_y2pq = g_funcs[5]._cmdID;
+-    UINT id_jpretty = g_funcs[7]._cmdID, id_jmin = g_funcs[8]._cmdID, id_jsort = g_funcs[9]._cmdID;
+-    UINT id_jesc = g_funcs[10]._cmdID, id_junesc = g_funcs[11]._cmdID;
+-    UINT id_j2y = g_funcs[12]._cmdID, id_j2c = g_funcs[13]._cmdID, id_j2pq = g_funcs[14]._cmdID;
+-    UINT id_calign = g_funcs[16]._cmdID, id_ccompact = g_funcs[17]._cmdID;
+-    UINT id_ccomma = g_funcs[18]._cmdID, id_csemi = g_funcs[19]._cmdID;
+-    UINT id_csort = g_funcs[20]._cmdID, id_ctrans = g_funcs[21]._cmdID;
+-    UINT id_cquote_add = g_funcs[22]._cmdID, id_cquote_rm = g_funcs[23]._cmdID;
+-    UINT id_c2j = g_funcs[24]._cmdID, id_c2y = g_funcs[25]._cmdID, id_c2pq = g_funcs[26]._cmdID;
+-    UINT id_pq2c = g_funcs[28]._cmdID, id_pq2j = g_funcs[29]._cmdID, id_pq2y = g_funcs[30]._cmdID;
+-    UINT id_fos_on = g_funcs[32]._cmdID, id_fos_off = g_funcs[33]._cmdID;
+-
+-    // Remove flat slots 2..33 (Validate .. Format on Save: Off + separators),
+-    // high to low. Left behind: 0 tidy, 1 sep, 2 sep(34), 3 Settings, 4 About,
+-    // 5 Help.
+-    for (int i = 33; i >= 2; --i) DeleteMenu(hMine, i, MF_BYPOSITION);
+-
+-    HMENU hY = CreatePopupMenu();
+-    AppendMenuW(hY, MF_STRING,    id_validate, L"Validate");
+-    AppendMenuW(hY, MF_SEPARATOR, 0, nullptr);
+-    AppendMenuW(hY, MF_STRING,    id_y2j,      L"YAML \x2192 JSON");
+-    AppendMenuW(hY, MF_STRING,    id_y2c,      L"YAML \x2192 CSV");
+-    AppendMenuW(hY, MF_STRING,    id_y2pq,     L"YAML \x2192 Parquet  (file)");
+-    InsertMenuW(hMine, 2, MF_BYPOSITION | MF_POPUP, (UINT_PTR)hY, L"YAML");
+-
+-    HMENU hJ = CreatePopupMenu();
+-    AppendMenuW(hJ, MF_STRING,    id_jpretty, L"Pretty-print");
+-    AppendMenuW(hJ, MF_STRING,    id_jmin,    L"Minify");
+-    AppendMenuW(hJ, MF_STRING,    id_jsort,   L"Sort keys");
+-    AppendMenuW(hJ, MF_SEPARATOR, 0, nullptr);
+-    AppendMenuW(hJ, MF_STRING,    id_jesc,    L"Escape as string");
+-    AppendMenuW(hJ, MF_STRING,    id_junesc,  L"Unescape string");
+-    AppendMenuW(hJ, MF_SEPARATOR, 0, nullptr);
+-    AppendMenuW(hJ, MF_STRING,    id_j2y,     L"JSON \x2192 YAML");
+-    AppendMenuW(hJ, MF_STRING,    id_j2c,     L"JSON \x2192 CSV");
+-    AppendMenuW(hJ, MF_STRING,    id_j2pq,    L"JSON \x2192 Parquet  (file)");
+-    InsertMenuW(hMine, 3, MF_BYPOSITION | MF_POPUP, (UINT_PTR)hJ, L"JSON");
+-
+-    HMENU hC = CreatePopupMenu();
+-    AppendMenuW(hC, MF_STRING,    id_calign,   L"Align columns");
+-    AppendMenuW(hC, MF_STRING,    id_ccompact, L"Compact");
+-    AppendMenuW(hC, MF_SEPARATOR, 0, nullptr);
+-    AppendMenuW(hC, MF_STRING,    id_ccomma,   L"To comma delimiter");
+-    AppendMenuW(hC, MF_STRING,    id_csemi,    L"To semicolon delimiter");
+-    AppendMenuW(hC, MF_STRING,    id_csort,    L"Sort by column at cursor");
+-    AppendMenuW(hC, MF_STRING,    id_ctrans,   L"Transpose");
+-    AppendMenuW(hC, MF_SEPARATOR, 0, nullptr);
+-    AppendMenuW(hC, MF_STRING,    id_cquote_add, L"Add quotes");
+-    AppendMenuW(hC, MF_STRING,    id_cquote_rm,  L"Remove quotes");
+-    AppendMenuW(hC, MF_SEPARATOR, 0, nullptr);
+-    AppendMenuW(hC, MF_STRING,    id_c2j,      L"CSV \x2192 JSON");
+-    AppendMenuW(hC, MF_STRING,    id_c2y,      L"CSV \x2192 YAML");
+-    AppendMenuW(hC, MF_STRING,    id_c2pq,     L"CSV \x2192 Parquet  (file)");
+-    InsertMenuW(hMine, 4, MF_BYPOSITION | MF_POPUP, (UINT_PTR)hC, L"CSV");
+-
+-    HMENU hP = CreatePopupMenu();
+-    AppendMenuW(hP, MF_STRING,    id_pq2c, L"Parquet \x2192 CSV  (preview)");
+-    AppendMenuW(hP, MF_STRING,    id_pq2j, L"Parquet \x2192 JSON  (preview)");
+-    AppendMenuW(hP, MF_STRING,    id_pq2y, L"Parquet \x2192 YAML  (preview)");
+-    AppendMenuW(hP, MF_SEPARATOR, 0, nullptr);
+-    AppendMenuW(hP, MF_STRING,    id_c2pq, L"CSV \x2192 Parquet  (file)");
+-    AppendMenuW(hP, MF_STRING,    id_j2pq, L"JSON \x2192 Parquet  (file)");
+-    AppendMenuW(hP, MF_STRING,    id_y2pq, L"YAML \x2192 Parquet  (file)");
+-    InsertMenuW(hMine, 5, MF_BYPOSITION | MF_POPUP, (UINT_PTR)hP, L"Parquet");
+-
+-    InsertMenuW(hMine, 6, MF_BYPOSITION | MF_SEPARATOR, 0, nullptr);
+-
+-    HMENU hFOS = CreatePopupMenu();
+-    AppendMenuW(hFOS, MF_STRING, id_fos_on,  L"On");
+-    AppendMenuW(hFOS, MF_STRING, id_fos_off, L"Off");
+-    InsertMenuW(hMine, 7, MF_BYPOSITION | MF_POPUP, (UINT_PTR)hFOS, L"Format on Save");
+-
+-    DrawMenuBar(g_npp._nppHandle);
++// Notepad++ builds one flat menu from g_funcs. Once, at NPPN_READY, the items
++// are regrouped into YAML / JSON / CSV / Parquet / Format on Save submenus.
++// On Linux the editor's menu is GTK, so the regrouping goes through the
++// NPPM_LINUX_MENUITEM message (plugins/sdk/include/npp_linux.h) instead of
++// the Win32 menu API. The layout is the same as on Windows.
++static void menu_item(int slot, const wchar_t* spec) {
++    SendMessage(g_npp._nppHandle, NPPM_LINUX_MENUITEM, slot < 0 ? 0 : (WPARAM)g_funcs[slot]._cmdID, (LPARAM)spec);
+ }
+ 
+ static void try_build_menu() {
+     if (g_menu_built) return;
+-    HMENU hMine = find_my_menu();
+-    if (!hMine || GetMenuItemCount(hMine) < NFUNCS) return;
+-    build_all_submenus(hMine);
+     g_menu_built = true;
++    menu_item(2,  L"YAML|Validate");
++    menu_item(-1, L"YAML|-");
++    menu_item(3,  L"YAML|YAML \x2192 JSON");
++    menu_item(4,  L"YAML|YAML \x2192 CSV");
++    menu_item(5,  L"YAML|YAML \x2192 Parquet  (file)");
++    menu_item(6,  L"");
++    menu_item(7,  L"JSON|Pretty-print");
++    menu_item(8,  L"JSON|Minify");
++    menu_item(9,  L"JSON|Sort keys");
++    menu_item(-1, L"JSON|-");
++    menu_item(10, L"JSON|Escape as string");
++    menu_item(11, L"JSON|Unescape string");
++    menu_item(-1, L"JSON|-");
++    menu_item(12, L"JSON|JSON \x2192 YAML");
++    menu_item(13, L"JSON|JSON \x2192 CSV");
++    menu_item(14, L"JSON|JSON \x2192 Parquet  (file)");
++    menu_item(15, L"");
++    menu_item(16, L"CSV|Align columns");
++    menu_item(17, L"CSV|Compact");
++    menu_item(-1, L"CSV|-");
++    menu_item(18, L"CSV|To comma delimiter");
++    menu_item(19, L"CSV|To semicolon delimiter");
++    menu_item(20, L"CSV|Sort by column at cursor");
++    menu_item(21, L"CSV|Transpose");
++    menu_item(-1, L"CSV|-");
++    menu_item(22, L"CSV|Add quotes");
++    menu_item(23, L"CSV|Remove quotes");
++    menu_item(-1, L"CSV|-");
++    menu_item(24, L"CSV|CSV \x2192 JSON");
++    menu_item(25, L"CSV|CSV \x2192 YAML");
++    menu_item(26, L"CSV|CSV \x2192 Parquet  (file)");
++    menu_item(27, L"");
++    menu_item(28, L"Parquet|Parquet \x2192 CSV  (preview)");
++    menu_item(29, L"Parquet|Parquet \x2192 JSON  (preview)");
++    menu_item(30, L"Parquet|Parquet \x2192 YAML  (preview)");
++    menu_item(-1, L"Parquet|-");
++    menu_item(26, L"Parquet|CSV \x2192 Parquet  (file)");
++    menu_item(14, L"Parquet|JSON \x2192 Parquet  (file)");
++    menu_item(5,  L"Parquet|YAML \x2192 Parquet  (file)");
++    menu_item(32, L"Format on Save|On");
++    menu_item(33, L"Format on Save|Off");
+ }
+ 
+ // ─── plugin exports ─────────────────────────────────────────────────────────
+--- a/src/settings_io.cpp
++++ b/src/settings_io.cpp
+@@ -17,9 +17,11 @@
+ }
+ 
+ std::wstring default_ini_path() {
+-    wchar_t appdata[MAX_PATH] = {};
+-    GetEnvironmentVariableW(L"APPDATA", appdata, MAX_PATH);
+-    return std::wstring(appdata) + L"\\Notepad++\\plugins\\config\\FileTools.ini";
++    // Notepad++ for Linux: the editor's plugin config folder
++    const char* nppHome = getenv("NPP_HOME");
++    const char* home = getenv("HOME");
++    std::string base = (nppHome && *nppHome) ? std::string(nppHome) : std::string(home ? home : "") + "/.notepadpp-linux";
++    return settings_widen(base + "/plugins/config/FileTools.ini");
+ }
+ 
+ YamlSettings read_settings_ini(const std::wstring& path) {
+@@ -51,7 +53,7 @@
+     const wchar_t* f = path.c_str();
+     auto ws = [&](LPCWSTR sec, LPCWSTR key, LPCWSTR val) { WritePrivateProfileStringW(sec, key, val, f); };
+     auto wi = [&](LPCWSTR sec, LPCWSTR key, int val) {
+-        wchar_t buf[16]; wsprintfW(buf, L"%d", val);
++        wchar_t buf[16]; swprintf(buf, 16, L"%d", val);
+         WritePrivateProfileStringW(sec, key, buf, f);
+     };
+     auto bs = [](bool v) { return v ? L"1" : L"0"; };

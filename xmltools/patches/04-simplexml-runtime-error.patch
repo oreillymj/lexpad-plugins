@@ -1,0 +1,11 @@
+--- a/SimpleXmlLib/SimpleXml/src/PrettyPrinter.cpp	2026-11-30 14:09:25.164400177 +0000
++++ b/SimpleXmlLib/SimpleXml/src/PrettyPrinter.cpp	2026-11-30 14:09:25.173400188 +0000
+@@ -427,7 +427,7 @@
+ 
+             default: {
+                 //WriteEatToken();
+-                throw std::exception("The pretty print parser encountered an unexpected error. This might be caused by invalid XML structure. Please try using another formating engine, for instance QuickXml, in pretty print options (go in XMLTools options dialog in order to change formating engine). If issue still happens, please get in touch with the developers @ https://github.com/morbac/XMLTools");
++                throw std::runtime_error("The pretty print parser encountered an unexpected error. This might be caused by invalid XML structure. Please try using another formating engine, for instance QuickXml, in pretty print options (go in XMLTools options dialog in order to change formating engine). If issue still happens, please get in touch with the developers @ https://github.com/morbac/XMLTools");
+             }
+             }
+         }

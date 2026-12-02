@@ -1,0 +1,25 @@
+--- a/src/NppJsonViewer/NppJsonPlugin.cpp
++++ b/src/NppJsonViewer/NppJsonPlugin.cpp
+@@ -80,7 +80,7 @@
+         // This is workaround where dialog does not show tree on launch
+         if (m_pJsonViewDlg && m_pJsonViewDlg->isVisible() && !m_bAboutToClose)
+         {
+-            ::SendMessage(m_pJsonViewDlg->getHSelf(), WM_COMMAND, IDC_BTN_REFRESH, 0);
++            m_pJsonViewDlg->Refresh();
+             m_pJsonViewDlg->UpdateTitle();
+         }
+         m_bNppReady = true;
+@@ -143,12 +143,7 @@
+ 
+ void NppJsonPlugin::InitToolbarIcon()
+ {
+-    auto dpi                 = GetDeviceCaps(GetWindowDC(m_NppData._nppHandle), LOGPIXELSX);
+-    int  size                = 16 * dpi / 96;
+-    m_hMenuIcon.hToolbarIcon = reinterpret_cast<HICON>(::LoadImage(static_cast<HINSTANCE>(m_hModule), MAKEINTRESOURCE(IDI_ICON_TOOLBAR), IMAGE_ICON, size, size, 0));
+-    ICONINFO iconInfo;
+-    GetIconInfo(m_hMenuIcon.hToolbarIcon, &iconInfo);
+-    m_hMenuIcon.hToolbarBmp = iconInfo.hbmColor;
++    // Linux: plugin toolbar icons are not supported by the editor
+ }
+ 
+ void NppJsonPlugin::InitConfigPath()

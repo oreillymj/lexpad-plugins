@@ -1,0 +1,11 @@
+--- a/QuickXmlLib/QuickXml/src/XmlFormater.cpp	2026-11-30 14:08:52.873362170 +0000
++++ b/QuickXmlLib/QuickXml/src/XmlFormater.cpp	2026-11-30 14:08:52.876362174 +0000
+@@ -33,7 +33,7 @@
+ 	}
+ 
+ 	static inline std::string to_lowercase(std::string text) {
+-		std::transform(text.begin(), text.end(), text.begin(), std::tolower);
++		std::transform(text.begin(), text.end(), text.begin(), ::tolower);
+ 		return text;
+ 	}
+ 

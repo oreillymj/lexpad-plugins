@@ -1,0 +1,76 @@
+--- a/src/dllmain.cpp
++++ b/src/dllmain.cpp
+@@ -5,6 +5,7 @@
+ #include "yaml_tidy.h"
+ #include "yaml_convert.h"
+ #include "json_tools.h"
++#include "json_reindent.h"   // Notepad++ for Linux: JSON re-indent
+ #include "csv_tools.h"
+ #include "parquet_tools.h"
+ #include "settings.h"
+@@ -71,7 +72,7 @@
+ static bool        g_menu_built = false;
+ static ShortcutKey g_sk_tidy = { true, true, false, 'Y' };   // Ctrl+Alt+Y
+ 
+-static const int   NFUNCS = 38;
++static const int   NFUNCS = 40;   // Notepad++ for Linux: +2 (YAML: Re-indent, JSON: Re-indent)
+ static FuncItem    g_funcs[NFUNCS] = {};
+ 
+ // g_funcs is a FLAT list (Notepad++ requires it). At NPPN_READY the plugin
+@@ -167,7 +168,19 @@
+ 
+ static std::string tidy_fn(const std::string& s) { return yaml_tidy(s, g_settings.tidy); }
+ 
+-static void cmd_tidy() { apply_transform(tidy_fn); }
++// Notepad++ for Linux: Reindent / tidy re-indents JSON files as JSON (keeping every token and
++// comment) and everything else as YAML; YAML > Re-indent and JSON > Re-indent pick explicitly.
++static std::string json_reindent_fn(const std::string& s) {
++    return json_reindent(s, g_settings.json_indent == JsonIndent::Four ? 4 : 2);
++}
++static bool current_is_json() {
++    int lang = 0;
++    SendMessage(g_npp._nppHandle, 2029 /* NPPM_GETCURRENTLANGTYPE */, 0, (LPARAM)&lang);
++    return lang == 57 /* L_JSON */ || lang == 86 /* L_JSON5 */;
++}
++static void cmd_tidy() { apply_transform(current_is_json() ? json_reindent_fn : tidy_fn); }
++static void cmd_tidy_yaml() { apply_transform(tidy_fn); }
++static void cmd_tidy_json() { apply_transform(json_reindent_fn); }
+ 
+ // Current selection, or the whole document if nothing is selected.
+ static std::string current_src() {
+@@ -473,6 +486,8 @@
+     menu_item(3,  L"YAML|YAML \x2192 JSON");
+     menu_item(4,  L"YAML|YAML \x2192 CSV");
+     menu_item(5,  L"YAML|YAML \x2192 Parquet  (file)");
++    menu_item(-1, L"YAML|-");
++    menu_item(38, L"YAML|Re-indent (tabs \x2192 spaces)");
+     menu_item(6,  L"");
+     menu_item(7,  L"JSON|Pretty-print");
+     menu_item(8,  L"JSON|Minify");
+@@ -484,6 +499,8 @@
+     menu_item(12, L"JSON|JSON \x2192 YAML");
+     menu_item(13, L"JSON|JSON \x2192 CSV");
+     menu_item(14, L"JSON|JSON \x2192 Parquet  (file)");
++    menu_item(-1, L"JSON|-");
++    menu_item(39, L"JSON|Re-indent (tabs \x2192 spaces)");
+     menu_item(15, L"");
+     menu_item(16, L"CSV|Align columns");
+     menu_item(17, L"CSV|Compact");
+@@ -550,7 +567,7 @@
+     if (reason == DLL_PROCESS_ATTACH) {
+         g_module = h;
+         DisableThreadLibraryCalls(h);
+-        init_func(0,  L"Reindent / tidy\tCtrl+Alt+Y", cmd_tidy, &g_sk_tidy);
++        init_func(0,  L"Reindent / tidy (YAML or JSON)\tCtrl+Alt+Y", cmd_tidy, &g_sk_tidy);
+         init_func(1,  L"-",                            nullptr);
+         init_func(2,  L"Validate",                     cmd_validate);
+         init_func(3,  L"YAML \x2192 JSON",             cmd_yaml_to_json);
+@@ -588,6 +605,8 @@
+         init_func(35, L"Settings...",                  cmd_settings);
+         init_func(36, L"About",                        cmd_about);
+         init_func(37, L"Help",                         cmd_help);
++        init_func(38, L"YAML: Re-indent",              cmd_tidy_yaml);
++        init_func(39, L"JSON: Re-indent",              cmd_tidy_json);
+     }
+     return TRUE;
+ }

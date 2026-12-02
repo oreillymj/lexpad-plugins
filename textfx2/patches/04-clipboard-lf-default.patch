@@ -1,0 +1,11 @@
+--- a/SRC/NPPTextFX.cpp	2026-11-30 18:23:14.290408356 +0000
++++ b/SRC/NPPTextFX.cpp	2026-11-30 18:23:14.304408373 +0000
+@@ -6455,7 +6455,7 @@
+       g_fVizWholeWords           =altercheck(g_miVizWholeWords           ,GetPrivateProfileInt("Viz", "VizWholeWords"           , 0, szINIPath)?'1':'0');
+       g_fVizRegex                =altercheck(g_miVizRegex                ,GetPrivateProfileInt("Viz", "VizRegex"                , 0, szINIPath)?'1':'0');
+       g_fVizCutCopyAppend        =altercheck(g_miVizCutCopyAppend        ,GetPrivateProfileInt("Viz", "VizCutCopyAppend"        , 0, szINIPath)?'1':'0');
+-      g_fVizClipboardAlwaysCRLF  =altercheck(g_miVizClipboardAlwaysCRLF  ,GetPrivateProfileInt("Viz", "VizClipboardAlwaysCRLF"  , 1, szINIPath)?'1':'0');
++      g_fVizClipboardAlwaysCRLF  =altercheck(g_miVizClipboardAlwaysCRLF  ,GetPrivateProfileInt("Viz", "VizClipboardAlwaysCRLF"  , 0 /* Linux: LF line endings by default */, szINIPath)?'1':'0');
+       g_fVizClipboardReplaceNulls=altercheck(g_miVizClipboardReplaceNulls,GetPrivateProfileInt("Viz", "VizClipboardReplaceNulls", 0, szINIPath)?'1':'0');
+       g_fVizClipboardCopyAlsoUTF8=altercheck(g_miVizClipboardCopyAlsoUTF8,GetPrivateProfileInt("Viz", "VizClipboardCopyAlsoUTF8", 0, szINIPath)?'1':'0');
+       g_fVizClipboardNotUnicode  =altercheck(g_miVizClipboardNotUnicode  ,GetPrivateProfileInt("Viz", "VizClipboardNotUnicode"  , 0, szINIPath)?'1':'0');

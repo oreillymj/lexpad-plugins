@@ -1,0 +1,149 @@
+diff -ru ht-a/src/Entities.cpp ht-b/src/Entities.cpp
+--- a/src/Entities.cpp	2026-12-01 09:54:35.899609289 +0000
++++ b/src/Entities.cpp	2026-12-01 11:45:36.243399473 +0000
+@@ -138,6 +138,7 @@
+ 					decoded[1] = static_cast<wchar_t>(((codePoint - 0x10000) & 0x03FF) + 0xDC00);
+ 				} else {
+ 					decoded[0] = static_cast<wchar_t>(codePoint);
++					decoded.resize(1);
+ 				}
+ 				target.replace(firstPos - 1, std::wstring::npos, decoded + target.substr(nextIndex));
+ 				++result;
+diff -ru ht-a/src/HtmlTag.cpp ht-b/src/HtmlTag.cpp
+--- a/src/HtmlTag.cpp	2026-12-01 09:54:35.899609289 +0000
++++ b/src/HtmlTag.cpp	2026-12-01 11:45:36.305399574 +0000
+@@ -133,7 +133,7 @@
+ HtmlTagPlugin HtmlTag::plugin;
+ 
+ void HtmlTagPlugin::initialize(HMODULE hModule) {
+-	_pluginDLLName = pluginNameFromModule(hModule);
++	_pluginDLLName = pluginNameFromModule(hModule).wstring();
+ 	_pluginName = _pluginDLLName.substr(0, _pluginDLLName.find_last_not_of(L"_unicode") + 1);
+ }
+ // --------------------------------------------------------------------------------------
+@@ -166,14 +166,13 @@
+ 				    static_cast<int64_t>(fs::last_write_time(cfg, result).time_since_epoch().count());
+ 				newName << cfg.stem().wstring() << L"-" << std::to_wstring(mtime) << L".ini";
+ 				path_t const &backup = configPath / newName.view();
+-				unsigned long mvFlags = MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH;
+-				::MoveFileExW(cfg.c_str(), backup.c_str(), mvFlags);
+-				::SetLastError(0);
++				fs::rename(cfg, backup, result);
+ 			}
+ 		}
+-		::CopyFileW(defaultEntities.c_str(), entities.c_str(), TRUE);
+-		::CopyFileW(defaultMenuTranslations.c_str(), menuTranslations.c_str(), TRUE);
+-		::CopyFileW(defaultDlgTranslations.c_str(), dlgTranslations.c_str(), TRUE);
++		for (auto const &[from, to] : { std::pair{ defaultEntities, entities },
++		         std::pair{ defaultMenuTranslations, menuTranslations }, std::pair{ defaultDlgTranslations, dlgTranslations } })
++			if (fs::exists(from) && !fs::exists(to))
++				fs::copy_file(from, to, result);
+ 	}
+ 	initMenu();
+ 	size_t autoCompleteEntities = funcItems.count() - CmdMenuPosition::cmpAcEntities;
+@@ -210,11 +209,11 @@
+ 			}
+ 			case NPPN_FILESAVED: {
+ 				path_t const &filePath = currentBufferPath(scn->nmhdr.idFrom);
+-				if (sameText(filePath, this->menuTranslations))
++				if (sameText(filePath.wstring(), this->menuTranslations.wstring()))
+ 					updateMenu();
+-				else if (sameText(filePath, this->dlgTranslations))
++				else if (sameText(filePath.wstring(), this->dlgTranslations.wstring()))
+ 					aboutHtmlTag.reset();
+-				else if (sameText(filePath, this->entities))
++				else if (sameText(filePath.wstring(), this->entities.wstring()))
+ 					_entityMap.clear();
+ 				break;
+ 			}
+@@ -344,7 +343,6 @@
+ 		_entityMap[listName].addPair(&acListKey[0], acListBuf.str());
+ 		list = _entityMap[listName];
+ 	} catch (...) {
+-		config.~CSimpleIniTempl();
+ 	}
+ 	ifs.close();
+ }
+@@ -355,8 +353,7 @@
+ // --------------------------------------------------------------------------------------
+ void HtmlTagPlugin::setUnicodeFormatOption(std::string const &userPrefix) {
+ 	if (!userPrefix.empty()) {
+-		std::string reStr = std::regex_replace(userPrefix, std::regex(R"([\.*+?^${}()[\]|])"), R"(\$&)");
+-		reStr = std::regex_replace(reStr, std::regex(R"(\\[[:alpha:]])"), R"(\\$&)");
++		std::string reStr = std::regex_replace(userPrefix, std::regex(R"([\\.*+?^${}()[\]|])"), R"(\$&)");
+ 		reStr += R"(((00[7-9A-F][0-9A-F])|[0-9A-F]{6}|[1-9A-F]?[0-9A-F]{4}))";
+ 		options.unicodePrefix = userPrefix;
+ 		options.unicodeRE = reStr;
+@@ -465,7 +462,6 @@
+ 			_menuTitles.addPair(msgId.pItem, config.GetValue(section.c_str(), msgId.pItem, defMsg));
+ 		}
+ 	} catch (...) {
+-		config.~CSimpleIniTempl();
+ 	}
+ }
+ // --------------------------------------------------------------------------------------
+@@ -487,8 +483,7 @@
+ 			for (auto &&[key, fname] : options.currency.keys)
+ 				options.currency.addPair(fname, config.GetValue("VERSION_HASHES", key, ""));
+ 		} catch (...) {
+-			config.~CSimpleIniTempl();
+-		}
++			}
+ 		ifs.close();
+ 	} else {
+ 		setUnicodeFormatOption(&defaultUnicodePrefix[0]);
+@@ -511,7 +506,6 @@
+ 			config.SetValue("VERSION_HASHES", key, options.currency[{ fname }].c_str());
+ 		config.Save(ofs);
+ 	} catch (...) {
+-		config.~CSimpleIniTempl();
+ 	}
+ 	ofs.close();
+ }
+diff -ru ht-a/src/LibNppPlugin/include/SciTextObjects.cpp ht-b/src/LibNppPlugin/include/SciTextObjects.cpp
+--- a/src/LibNppPlugin/include/SciTextObjects.cpp	2026-12-01 09:54:35.892609262 +0000
++++ b/src/LibNppPlugin/include/SciTextObjects.cpp	2026-12-01 11:45:36.243399473 +0000
+@@ -130,7 +130,8 @@
+ 	textToBytes(text.c_str(), lpstrText, (UINT)sendMessage(SCI_GETCODEPAGE));
+ 	ttf.lpstrText = &lpstrText[0];
+ 	ttf.chrgText = ttf.chrg;
+-	LRESULT rngStart = sendMessage(sciMsg, options, &ttf);
++	const int searchFlags = (options & SCFIND_REGEXP) ? ((options & ~SCFIND_POSIX) | SCFIND_CXX11REGEX) : options;
++	LRESULT rngStart = sendMessage(sciMsg, searchFlags, &ttf);
+ 
+ 	if (rngStart == INVALID_POSITION) {
+ 		target.startPos(0);
+diff -ru ht-a/src/LibNppPlugin/PluginBase.cpp ht-b/src/LibNppPlugin/PluginBase.cpp
+--- a/src/LibNppPlugin/PluginBase.cpp	2026-12-01 09:54:35.895609274 +0000
++++ b/src/LibNppPlugin/PluginBase.cpp	2026-12-01 11:45:36.305399574 +0000
+@@ -21,9 +21,7 @@
+ // --------------------------------------------------------------------------------------
+ // PluginBase
+ // --------------------------------------------------------------------------------------
+-PluginBase::~PluginBase() {
+-	funcItems.~FuncArray();
+-}
++PluginBase::~PluginBase() {}
+ // --------------------------------------------------------------------------------------
+ void PluginBase::setInfo(const NppData *data) {
+ 	_data = *data;
+@@ -119,8 +117,8 @@
+ // --------------------------------------------------------------------------------------
+ path_t PluginBase::pluginsHomeDir() const {
+ 	std::wstring s(MAX_WIDE_PATH, L'\0');
+-	sendNppMessage(NPPM_GETNPPDIRECTORY, (MAX_WIDE_PATH - 1ULL), &s[0]);
+-	return path_t(s.c_str(), path_t::format::native_format) / path_t(L"plugins");
++	sendNppMessage(NPPM_GETPLUGINHOMEPATH, (MAX_WIDE_PATH - 1ULL), &s[0]);
++	return path_t(s.c_str(), path_t::format::native_format);
+ }
+ // --------------------------------------------------------------------------------------
+ bool PluginBase::openFile(path_t const &path) const {
+@@ -130,7 +128,7 @@
+ bool PluginBase::openFile(wchar_t *filename) const {
+ 	path_t s = currentBufferPath();
+ 	// Ask if we are not already opened
+-	if (TextConv::sameText(s, filename))
++	if (TextConv::sameText(s.wstring(), filename))
+ 		return true;
+ 	return (sendNppMessage(WM_DOOPEN, UNUSEDW, filename) == MessageResult::mrFalse);
+ }

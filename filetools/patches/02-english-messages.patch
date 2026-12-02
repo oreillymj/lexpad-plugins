@@ -1,0 +1,232 @@
+--- a/src/dllmain.cpp
++++ b/src/dllmain.cpp
+@@ -195,8 +195,8 @@
+     std::string src = current_src();
+     if (src.empty()) return;
+     std::string problem = yaml_validate(src);
+-    if (problem.empty()) msg(L"Geldige YAML.", MB_ICONINFORMATION);
+-    else                 msg(L"Ongeldige YAML:\n\n" + widen(problem), MB_ICONWARNING);
++    if (problem.empty()) msg(L"Valid YAML.", MB_ICONINFORMATION);
++    else                 msg(L"Invalid YAML:\n\n" + widen(problem), MB_ICONWARNING);
+ }
+ 
+ // Replace the buffer/selection with fn(src), unless fn returned an error
+@@ -342,8 +342,9 @@
+     dir = dir.substr(0, dir.find_last_of(L"\\/"));
+     std::wstring duck = parquet::find_duckdb(g_settings.duckdb_path, dir);
+     if (duck.empty())
+-        msg(L"duckdb.exe niet gevonden. Zet 'm op je PATH of naast de plugin "
+-            L"(plugins\FileTools\duckdb.exe). Download: https://duckdb.org/",
++        msg(L"duckdb not found. Put the duckdb program on your PATH, set its location in "
++            L"Settings > Parquet, or place it next to the plugin (plugins/FileTools/duckdb). "
++            L"Download: https://duckdb.org/",
+             MB_ICONWARNING);
+     return duck;
+ }
+@@ -369,7 +370,7 @@
+     std::wstring p = current_doc_path();
+     if (p.empty() || GetFileAttributesW(p.c_str()) == INVALID_FILE_ATTRIBUTES ||
+         lower_ext(p) != L".parquet") {
+-        msg(L"Open eerst een opgeslagen .parquet-bestand.", MB_ICONWARNING);
++        msg(L"Open a saved .parquet file first.", MB_ICONWARNING);
+         return;
+     }
+     std::wstring duck = duckdb_or_warn();
+@@ -377,7 +378,7 @@
+ 
+     std::string out;
+     std::string err = parquet::read_parquet(duck, p, to, 100000, out);
+-    if (!err.empty()) { msg(L"Parquet preview mislukt:\n\n" + widen(err), MB_ICONWARNING); return; }
++    if (!err.empty()) { msg(L"Parquet preview failed:\n\n" + widen(err), MB_ICONWARNING); return; }
+     SendMessage(g_npp._nppHandle, NPPM_MENUCOMMAND, 0, IDM_FILE_NEW);  // new tab
+     set_text(out);
+ }
+@@ -395,9 +396,9 @@
+                   (from == Fmt::Json && ext == L".json") ||
+                   (from == Fmt::Yaml && (ext == L".yaml" || ext == L".yml"));
+     if (!ok_ext) {
+-        msg(from == Fmt::Csv  ? L"Dit werkt op een CSV-document." :
+-            from == Fmt::Json ? L"Dit werkt op een JSON-document (array van objecten)." :
+-                                L"Dit werkt op een YAML-document.", MB_ICONWARNING);
++        msg(from == Fmt::Csv  ? L"This works on a CSV document (a saved .csv file)." :
++            from == Fmt::Json ? L"This works on a JSON document (an array of objects, in a saved .json file)." :
++                                L"This works on a YAML document (a saved .yaml or .yml file).", MB_ICONWARNING);
+         return;
+     }
+     std::wstring duck = duckdb_or_warn();
+@@ -414,8 +415,8 @@
+     }
+ 
+     std::string err = parquet::write_parquet(duck, get_text(), from, out);
+-    if (!err.empty()) { msg(L"Omzetten naar Parquet mislukt:\n\n" + widen(err), MB_ICONWARNING); return; }
+-    msg(L"Parquet geschreven:\n\n" + out, MB_ICONINFORMATION);
++    if (!err.empty()) { msg(L"Conversion to Parquet failed:\n\n" + widen(err), MB_ICONWARNING); return; }
++    msg(L"Parquet file written:\n\n" + out, MB_ICONINFORMATION);
+ }
+ 
+ static void cmd_csv_to_parquet()  { export_parquet(Fmt::Csv); }
+--- a/src/json_tools.cpp
++++ b/src/json_tools.cpp
+@@ -68,13 +68,13 @@
+     size_t j = n;
+     while (j > i && std::isspace((unsigned char)src[j - 1])) --j;
+     if (j - i < 2 || src[i] != '"' || src[j - 1] != '"')
+-        return ERRMARK "selectie is geen JSON-stringliteral (moet tussen dubbele quotes staan)";
++        return ERRMARK "the selection is not a JSON string literal (it must be in double quotes)";
+ 
+     std::string out;
+     for (size_t k = i + 1; k < j - 1; ++k) {
+         char c = src[k];
+         if (c != '\\') { out += c; continue; }
+-        if (++k >= j - 1) return ERRMARK "onvolledige escape aan het eind";
++        if (++k >= j - 1) return ERRMARK "incomplete escape at the end";
+         switch (src[k]) {
+         case '"':  out += '"';  break;
+         case '\\': out += '\\'; break;
+@@ -85,7 +85,7 @@
+         case 'r':  out += '\r'; break;
+         case 't':  out += '\t'; break;
+         case 'u': {
+-            if (k + 4 >= j) return ERRMARK "onvolledige \\u-escape";
++            if (k + 4 >= j) return ERRMARK "incomplete \\u escape";
+             unsigned cp = 0;
+             for (int d = 0; d < 4; ++d) {
+                 char h = src[++k];
+@@ -93,7 +93,7 @@
+                 if      (h >= '0' && h <= '9') cp |= h - '0';
+                 else if (h >= 'a' && h <= 'f') cp |= h - 'a' + 10;
+                 else if (h >= 'A' && h <= 'F') cp |= h - 'A' + 10;
+-                else return ERRMARK "ongeldige \\u-escape";
++                else return ERRMARK "invalid \\u escape";
+             }
+             if (cp < 0x80) out += (char)cp;
+             else if (cp < 0x800) {
+@@ -106,7 +106,7 @@
+             }
+             break;
+         }
+-        default: return ERRMARK "onbekende escape-sequence";
++        default: return ERRMARK "unknown escape sequence";
+         }
+     }
+     return out;
+@@ -117,10 +117,10 @@
+ #ifndef HAVE_LIBYAML
+ 
+ std::string jsontools::reserialize(const std::string&, int, bool) {
+-    return ERRMARK "libyaml is niet meegecompileerd. Zie vendor/VENDORING.md.";
++    return ERRMARK "libyaml was not compiled in. See vendor/VENDORING.md.";
+ }
+ std::string jsontools::to_csv(const std::string&) {
+-    return ERRMARK "libyaml is niet meegecompileerd. Zie vendor/VENDORING.md.";
++    return ERRMARK "libyaml was not compiled in. See vendor/VENDORING.md.";
+ }
+ 
+ #else
+@@ -143,7 +143,7 @@
+ std::string err_at(yaml_parser_t& p) {
+     const char* m = p.problem ? p.problem : "parse error";
+     char buf[96];
+-    std::snprintf(buf, sizeof buf, "regel %lu, kolom %lu: %s",
++    std::snprintf(buf, sizeof buf, "line %lu, column %lu: %s",
+                   (unsigned long)(p.problem_mark.line + 1),
+                   (unsigned long)(p.problem_mark.column + 1), m);
+     return buf;
+@@ -243,7 +243,7 @@
+ 
+ std::string jsontools::reserialize(const std::string& src, int indent, bool sort_keys) {
+     yaml_parser_t p;
+-    if (!yaml_parser_initialize(&p)) return ERRMARK "kan de parser niet initialiseren";
++    if (!yaml_parser_initialize(&p)) return ERRMARK "cannot initialise the parser";
+     yaml_parser_set_input_string(&p, (const unsigned char*)src.data(), src.size());
+ 
+     std::vector<JV> docs;
+@@ -256,7 +256,7 @@
+         JV v;
+         bool ok = node_to_jv(&doc, root, v, 0);
+         yaml_document_delete(&doc);
+-        if (!ok) { err = "documentstructuur te diep genest"; break; }
++        if (!ok) { err = "document structure is nested too deeply"; break; }
+         docs.push_back(std::move(v));
+     }
+     yaml_parser_delete(&p);
+@@ -297,7 +297,7 @@
+ 
+ std::string jsontools::to_csv(const std::string& src) {
+     yaml_parser_t p;
+-    if (!yaml_parser_initialize(&p)) return ERRMARK "kan de parser niet initialiseren";
++    if (!yaml_parser_initialize(&p)) return ERRMARK "cannot initialise the parser";
+     yaml_parser_set_input_string(&p, (const unsigned char*)src.data(), src.size());
+     yaml_document_t doc;
+     bool ok = yaml_parser_load(&p, &doc) != 0;
+@@ -308,7 +308,7 @@
+     if (!perr.empty()) return ERRMARK + perr;
+ 
+     if (root.t != JV::Arr)
+-        return ERRMARK "JSON -> CSV verwacht een array (van objecten).";
++        return ERRMARK "JSON -> CSV expects an array (of objects).";
+ 
+     std::vector<std::string> cols;                    // key union, first-seen order
+     for (const JV& row : root.arr)
+--- a/src/yaml_convert.cpp
++++ b/src/yaml_convert.cpp
+@@ -15,8 +15,8 @@
+ 
+ // ─── stubs (libyaml not vendored — see vendor/VENDORING.md) ─────────────────
+ static const char* kNote =
+-    "libyaml is niet meegecompileerd. Zie vendor/VENDORING.md "
+-    "(git clone ... vendor/libyaml) en bouw opnieuw.";
++    "libyaml was not compiled in. See vendor/VENDORING.md "
++    "(git clone ... vendor/libyaml) and rebuild.";
+ 
+ bool        yaml_convert_available()          { return false; }
+ std::string yaml_validate(const std::string&) { return kNote; }
+@@ -36,7 +36,7 @@
+ std::string err_at(yaml_parser_t& p) {
+     const char* m = p.problem ? p.problem : "parse error";
+     char buf[96];
+-    std::snprintf(buf, sizeof buf, "regel %lu, kolom %lu: %s",
++    std::snprintf(buf, sizeof buf, "line %lu, column %lu: %s",
+                   (unsigned long)(p.problem_mark.line + 1),
+                   (unsigned long)(p.problem_mark.column + 1), m);
+     return buf;
+@@ -47,7 +47,7 @@
+ 
+ std::string yaml_validate(const std::string& src) {
+     yaml_parser_t p;
+-    if (!yaml_parser_initialize(&p)) return "kan de YAML-parser niet initialiseren";
++    if (!yaml_parser_initialize(&p)) return "cannot initialise the YAML parser";
+     yaml_parser_set_input_string(&p, (const unsigned char*)src.data(), src.size());
+     std::string problem;
+     yaml_event_t ev;
+@@ -65,8 +65,8 @@
+     // JSON is (near enough) a subset of YAML: reparse and re-emit in block style.
+     yaml_parser_t p;
+     yaml_emitter_t em;
+-    if (!yaml_parser_initialize(&p)) return ERRMARK "kan de parser niet initialiseren";
+-    if (!yaml_emitter_initialize(&em)) { yaml_parser_delete(&p); return ERRMARK "kan de emitter niet initialiseren"; }
++    if (!yaml_parser_initialize(&p)) return ERRMARK "cannot initialise the parser";
++    if (!yaml_emitter_initialize(&em)) { yaml_parser_delete(&p); return ERRMARK "cannot initialise the emitter"; }
+ 
+     yaml_parser_set_input_string(&p, (const unsigned char*)src.data(), src.size());
+ 
+@@ -96,7 +96,7 @@
+ 
+         int done = (ev.type == YAML_STREAM_END_EVENT);
+         if (!yaml_emitter_emit(&em, &ev)) {           // takes ownership of ev
+-            err = em.problem ? em.problem : "emit-fout";
++            err = em.problem ? em.problem : "emit error";
+             break;
+         }
+         if (done) break;
+--- a/src/help.txt
++++ b/src/help.txt
+@@ -40,7 +40,7 @@
+ ------------
+ Parsed with libyaml, so comments and layout are not preserved.
+ 
+-  Validate         first syntax error as "regel R, kolom K: ...", or "Geldige YAML."
++  Validate         first syntax error as "line L, column C: ...", or "Valid YAML."
+   YAML -> JSON     pretty JSON (2-space). Multiple documents -> a JSON array.
+                    Anchors/aliases are not supported yet.
+   YAML -> CSV      via JSON (expects a sequence of mappings)

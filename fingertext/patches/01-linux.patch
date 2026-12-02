@@ -1,0 +1,586 @@
+diff -ru ft-a/NppApi/NppApiHelpers.cpp ft-b/NppApi/NppApiHelpers.cpp
+--- a/NppApi/NppApiHelpers.cpp	2026-12-01 12:49:45.370110633 +0000
++++ b/NppApi/NppApiHelpers.cpp	2026-12-01 12:50:22.045852451 +0000
+@@ -193,7 +193,7 @@
+ void emptyFile(TCHAR* fileName)
+ {
+     std::ofstream File;
+-    File.open(fileName,std::ios::out|std::ios::trunc);
++    File.open(ft_path(fileName),std::ios::out|std::ios::trunc);
+     File.close();
+ }
+ 
+diff -ru ft-a/PluginDefinition.cpp ft-b/PluginDefinition.cpp
+--- a/PluginDefinition.cpp	2026-12-01 12:49:45.395109752 +0000
++++ b/PluginDefinition.cpp	2026-12-01 12:50:22.068851684 +0000
+@@ -173,19 +173,19 @@
+ {
+     // Get the config folder of notepad++ and append the plugin name to form the root of all config files
+     ::SendMessage(nppData._nppHandle, NPPM_GETPLUGINSCONFIGDIR, MAX_PATH, reinterpret_cast<LPARAM>(g_basePath));
+-    ::_tcscat_s(g_basePath,TEXT("\\"));
++    ::_tcscat_s(g_basePath,TEXT("/"));
+     ::_tcscat_s(g_basePath,TEXT(PLUGIN_NAME));
+     if (!PathFileExists(g_basePath)) ::CreateDirectory(g_basePath, NULL);
+     
+     // Initialize the files needed (ini and database paths are initalized in configInit and databaseInit)
+     ::_tcscpy_s(g_fttempPath,g_basePath);
+-    ::_tcscat_s(g_fttempPath,TEXT("\\"));
++    ::_tcscat_s(g_fttempPath,TEXT("/"));
+     ::_tcscat_s(g_fttempPath,TEXT(PLUGIN_NAME));
+     ::_tcscat_s(g_fttempPath,TEXT(".fttemp"));
+     if (!PathFileExists(g_fttempPath)) emptyFile(g_fttempPath);
+ 
+     ::_tcscpy_s(g_ftbPath,g_basePath);
+-    ::_tcscat_s(g_ftbPath,TEXT("\\SnippetEditor.ftb"));
++    ::_tcscat_s(g_ftbPath,TEXT("/SnippetEditor.ftb"));
+     if (!PathFileExists(g_ftbPath)) emptyFile(g_ftbPath);
+ 
+     //::_tcscpy_s(g_backupPath,g_basePath);
+@@ -193,7 +193,7 @@
+     //if (!PathFileExists(g_backupPath)) emptyFile(g_backupPath);
+ 
+     ::_tcscpy_s(g_downloadPath,g_basePath);
+-    ::_tcscat_s(g_downloadPath,TEXT("\\SnippetsDownloaded.ftd"));
++    ::_tcscat_s(g_downloadPath,TEXT("/SnippetsDownloaded.ftd"));
+     if (!PathFileExists(g_downloadPath)) emptyFile(g_downloadPath);
+     
+ }
+@@ -201,7 +201,7 @@
+ void configInit()
+ {
+     ::_tcscpy_s(pc.iniPath,g_basePath);
+-    ::_tcscat_s(pc.iniPath,TEXT("\\"));
++    ::_tcscat_s(pc.iniPath,TEXT("/"));
+     ::_tcscat_s(pc.iniPath,TEXT(PLUGIN_NAME));
+     ::_tcscat_s(pc.iniPath,TEXT(".ini"));
+     if (PathFileExists(pc.iniPath) == false) emptyFile(pc.iniPath);
+@@ -215,7 +215,7 @@
+     char* dataBasePath = new char[MAX_PATH];
+     char* basePath = toCharArray(g_basePath);
+     strcpy(dataBasePath,basePath);
+-    strcat(dataBasePath,"\\");
++    strcat(dataBasePath,"/");
+     strcat(dataBasePath,PLUGIN_NAME);
+     strcat(dataBasePath,".db3");
+     delete [] basePath;
+@@ -301,11 +301,7 @@
+     
+     g_quickGuideIndex = setCommand(TEXT("Quick Guide"), showHelp);
+     g_aboutIndex = setCommand(TEXT("About"), showAbout);
+-    setCommand();
+-    setCommand(TEXT("Testing"), testing);
+-    setCommand(TEXT("Testing2"), testing2);
+-    setCommand(TEXT("Test Settings"), showSettingDlg);
+-    setCommand(TEXT("Test Creation"), showCreationDlg);
++
+ 
+ 
+ }
+@@ -1381,8 +1377,8 @@
+ 
+ void executeCommand(int &firstPos, char* hotSpotText)
+ {
+-    //TODO: cater the problem that the path can have spaces..... as shown in the security remarks in http://msdn.microsoft.com/en-us/library/ms682425%28v=vs.85%29.aspx
+-
++    // Notepad++ for Linux: the command runs through /bin/sh (CreateProcess and pipes upstream);
++    // without SILENT: its output replaces the hotspot
+     int triggerPos = strlen(hotSpotText)+firstPos;
+     ::SendScintilla(SCI_SETSEL,firstPos,triggerPos);
+     ::SendScintilla(SCI_REPLACESEL,0,(LPARAM)"");
+@@ -1394,159 +1390,9 @@
+         silent = true;
+         offset = 7;
+     }
+-
+-
+-    HANDLE processStdinRead = NULL;
+-    HANDLE processStdinWrite = NULL;
+-
+-    HANDLE processStdoutRead = NULL;
+-    HANDLE processStdoutWrite = NULL;
+-
+-    SECURITY_ATTRIBUTES securityAttributes;
+-
+-    securityAttributes.nLength = sizeof(SECURITY_ATTRIBUTES);
+-    securityAttributes.bInheritHandle = true;
+-    securityAttributes.lpSecurityDescriptor = NULL;
+-
+-
+-
+-    if (!CreatePipe(&processStdoutRead, &processStdoutWrite, &securityAttributes, 0) )
+-    {
+-        //::SendMessage(curScintilla, SCI_INSERTTEXT, 0, (LPARAM)"->StdoutRd CreatePipe\n");
+-    }
+-
+-    if (!SetHandleInformation(processStdoutRead, HANDLE_FLAG_INHERIT, 0) )
+-    {
+-        //::SendMessage(curScintilla, SCI_INSERTTEXT, 0, (LPARAM)"->Stdout SetHandleInformation\n");
+-    }
+-
+-    if (!CreatePipe(&processStdinRead, &processStdinWrite, &securityAttributes, 0))
+-    {
+-        //::SendMessage(curScintilla, SCI_INSERTTEXT, 0, (LPARAM)"->Stdin CreatePipe\n");
+-    }
+-
+-    if (!SetHandleInformation(processStdinWrite, HANDLE_FLAG_INHERIT, 0) )
+-    {
+-        //::SendMessage(curScintilla, SCI_INSERTTEXT, 0, (LPARAM)"->Stdin SetHandleInformation\n");
+-    }
+-
+-    TCHAR* cmdLine = toWideChar(hotSpotText+offset);
+-
+-    PROCESS_INFORMATION pi;
+-    STARTUPINFO si;
+-    bool processSuccess = false;
+-
+-    ZeroMemory( &pi, sizeof(PROCESS_INFORMATION) );
+-    ZeroMemory( &si, sizeof(STARTUPINFO) );
+-
+-    si.cb = sizeof(STARTUPINFO);
+-    si.hStdError = processStdoutWrite;
+-    si.hStdOutput = processStdoutWrite;
+-    si.hStdInput = processStdinRead;
+-
+-    // Hide window
+-    si.dwFlags = STARTF_USESHOWWINDOW | STARTF_USESTDHANDLES;
+-        
+-    si.wShowWindow = SW_HIDE;
+-
+-    if (silent)
+-    {
+-        si.wShowWindow = SW_SHOW;
+-
+-    }
+-
+-    // Create process.
+-    processSuccess = CreateProcess(
+-        NULL,
+-        cmdLine,  // command line
+-        NULL,     // process security attributes
+-        NULL,    // primary thread security attributes
+-        true,     // handles are inherited
+-        0,        // creation flags
+-        NULL,     // use parent's environment
+-        NULL,     // use parent's current directory
+-        &si,      // STARTUPINFO pointer
+-        &pi       // receives PROCESS_INFORMATION
+-        );     
+-
+-    if (!processSuccess)
+-    {
+-        //::SendMessage(curScintilla, SCI_INSERTTEXT, 0, (LPARAM)"->Error in CreateProcess\n");
+-        char* hotSpotTextCmd = new char[strlen(hotSpotText)+8];
+-        strcpy(hotSpotTextCmd, "cmd /c ");
+-        strcat(hotSpotTextCmd,hotSpotText+offset);
+-        //strcpy(hotSpotTextCmd, hotSpotText);
+-        TCHAR* cmdLine2 = toWideChar(hotSpotTextCmd);
+-
+-        processSuccess = CreateProcess(
+-        NULL,
+-        cmdLine2,  // command line
+-        NULL,     // process security attributes
+-        NULL,    // primary thread security attributes
+-        true,     // handles are inherited
+-        0,        // creation flags
+-        NULL,     // use parent's environment
+-        NULL,     // use parent's current directory
+-        &si,      // STARTUPINFO pointer
+-        &pi       // receives PROCESS_INFORMATION
+-        );
+-
+-        if (!processSuccess)
+-        {
+-            //::SendMessage(curScintilla, SCI_INSERTTEXT, 0, (LPARAM)"->Error in CreateProcess\n");
+-        } else
+-        {
+-            CloseHandle(pi.hProcess);
+-            CloseHandle(pi.hThread);
+-        }
+-
+-        delete [] cmdLine2;
+-        delete [] hotSpotTextCmd;
+-    
+-
+-    } else
+-    {
+-        CloseHandle(pi.hProcess);
+-        CloseHandle(pi.hThread);
+-    }
+-    
+-    delete [] cmdLine;
+-    
+-    
+-    //TODO: investigate the possibility to delay reading this part. So the process will keep giving output but I paste it into the editor when I see fit.
+-    if (!silent)
+-    {
+-        const int bufSize = 100;
+-        DWORD read;
+-        char buffer[bufSize];
+-        bool readSuccess = false;
+-
+-        if (!CloseHandle(processStdoutWrite))
+-        {
+-            //::SendMessage(curScintilla, SCI_INSERTTEXT, 0, (LPARAM)"->StdOutWr CloseHandle\n");
+-        }
+-
+-        //::Sleep(100);  //this is temporary solution to the incorrectly written output to npp.....
+-
+-        //HWND curScintilla = getCurrentScintilla();
+-        while (1)
+-        {   
+-            readSuccess = ReadFile(processStdoutRead, buffer, bufSize - 1, &read, NULL);
+-            
+-            if (!readSuccess || read == 0 ) break;
+-
+-            buffer[read] = '\0';
+-            
+-            //::SendMessage(curScintilla, SCI_REPLACESEL, bufSize - 1, (LPARAM)Buffer);
+-            ::SendScintilla(SCI_REPLACESEL, bufSize - 1, (LPARAM)buffer);
+-            //::SendScintilla(SCI_INSERTTEXT, firstPos, (LPARAM)Buffer);
+-
+-            if (!readSuccess ) break;
+-        
+-        }
+-    }
+-
+-   //::SendScintilla(SCI_INSERTTEXT, 0, (LPARAM)"->End of process execution.\n");
++    std::string output;
++    ft_run_command(hotSpotText+offset, !silent, output);
++    if (!silent && !output.empty()) ::SendScintilla(SCI_REPLACESEL, 0, (LPARAM)output.c_str());
+ }
+ 
+ 
+@@ -1838,7 +1684,7 @@
+     retVal = showMessageBox(getTermWide,messageType);
+     //retVal = ::MessageBox(nppData._nppHandle, getTermWide, TEXT(PLUGIN_NAME), messageType);
+     char countText[10];
+-    ::_itoa(retVal, countText, 10);
++    _itoa(retVal, countText, 10);
+     ::SendScintilla(SCI_REPLACESEL,0,(LPARAM)countText);
+     delete [] getTerm;
+     delete [] getTermWide;
+@@ -2130,7 +1976,7 @@
+         char* getTerm;
+         getTerm = new char[hotSpotTextLength];
+         strcpy(getTerm,hotSpotText+6);
+-        std::ofstream fileStream(g_currentFocusPath, std::ios::binary); // need to open in binary so that there will not be extra spaces written to the document
++        std::ofstream fileStream(ft_path(g_currentFocusPath), std::ios::binary); // need to open in binary so that there will not be extra spaces written to the document
+         if (fileStream.is_open())
+         {
+             fileStream << getTerm;
+@@ -2147,7 +1993,7 @@
+         char* getTerm;
+         getTerm = new char[hotSpotTextLength];
+         strcpy(getTerm,hotSpotText+10);
+-        std::ofstream fileStream(g_fttempPath, std::ios::binary); // need to open in binary so that there will not be extra spaces written to the document
++        std::ofstream fileStream(ft_path(g_fttempPath), std::ios::binary); // need to open in binary so that there will not be extra spaces written to the document
+         if (fileStream.is_open())
+         {
+             fileStream << getTerm;
+@@ -2162,7 +2008,7 @@
+     {
+         emptyFile(g_currentFocusPath);
+         
+-        std::ofstream fileStream(g_currentFocusPath, std::ios::binary); // need to open in binary so that there will not be extra spaces written to the document
++        std::ofstream fileStream(ft_path(g_currentFocusPath), std::ios::binary); // need to open in binary so that there will not be extra spaces written to the document
+         if (fileStream.is_open())
+         {
+             fileStream << g_customClipBoard;
+@@ -2177,7 +2023,7 @@
+     {
+         emptyFile(g_fttempPath);
+         
+-        std::ofstream fileStream(g_fttempPath, std::ios::binary); // need to open in binary so that there will not be extra spaces written to the document
++        std::ofstream fileStream(ft_path(g_fttempPath), std::ios::binary); // need to open in binary so that there will not be extra spaces written to the document
+         if (fileStream.is_open())
+         {
+             fileStream << g_customClipBoard;
+@@ -2193,7 +2039,7 @@
+         char* buffer;
+ 
+         std::ifstream fileStream;
+-        fileStream.open(g_currentFocusPath, std::ios::binary | std::ios::in);
++        fileStream.open(ft_path(g_currentFocusPath), std::ios::binary | std::ios::in);
+ 
+         if (fileStream.is_open())
+         {
+@@ -2218,7 +2064,7 @@
+         char* buffer;
+         
+         std::ifstream fileStream;
+-        fileStream.open(g_fttempPath, std::ios::binary | std::ios::in);
++        fileStream.open(ft_path(g_fttempPath), std::ios::binary | std::ios::in);
+         if (fileStream.is_open())
+         {
+             fileStream.seekg (0, std::ios::end);
+@@ -3859,36 +3705,15 @@
+     }
+     
+ 
+-    HGLOBAL     res_handle = NULL;
+-    HRSRC       res;
+-    char *      res_data;
+-    DWORD       res_size;
+-
+-    // NOTE: providing g_hInstance is important, NULL might not work
+-    res = FindResource((HINSTANCE)g_hModule, MAKEINTRESOURCE(SNIPPET_RESOURCE), RT_RCDATA);
+-    //res = FindResource(NULL, MAKEINTRESOURCE(MY_RESOURCE), RT_RCDATA);
+-    
+-    if (!res)
+-    {
+-        showMessageBox(TEXT("Error importing Default Snippets."));
+-        return;
+-    }
+-    
+-    res_handle = LoadResource((HINSTANCE)g_hModule, res);
+-    if (!res_handle)
++    std::string defaultSnippetText;
++    if (!ft_default_package(defaultSnippetText))
+     {
+         showMessageBox(TEXT("Error importing Default Snippets."));
+         return;
+     }
+     
+-    res_data = (char*)LockResource(res_handle);
+-    res_size = SizeofResource(NULL, res);
+-
+-    std::string defaultSnippetText;
+-    defaultSnippetText = toString(res_data);
+-    
+     std::ofstream myfile;
+-    myfile.open (g_downloadPath);
++    myfile.open (ft_path(g_downloadPath));
+     //myfile << getDefaultPackage();
+     myfile << defaultSnippetText;
+     myfile.close();
+@@ -3928,7 +3753,7 @@
+ {
+     TCHAR* backupPath = new TCHAR[MAX_PATH];
+     ::wcscpy(backupPath,g_basePath);
+-    ::wcscat(backupPath,TEXT("\\SnippetsBackup-"));
++    ::wcscat(backupPath,TEXT("/SnippetsBackup-"));
+         
+     char* dateText = getDateTime("yyyyMMdd");
+     char* timeText = getDateTime("HHmm",false);
+@@ -4077,7 +3902,7 @@
+     
+         if (exportCount>1)
+         {
+-            ::_itow_s(exportCount, exportCountText, 10, 10);
++            _itow_s(exportCount, exportCountText, 10, 10);
+             wcscat_s(exportCountText,TEXT(" snippets are exported."));
+         } else if (exportCount==1)
+         {
+@@ -4192,10 +4017,10 @@
+         
+         if (withPath)
+         {
+-            file.open((LPCWSTR)path); 
++            file.open(ft_path((LPCWSTR)path)); 
+         } else
+         {
+-            file.open((LPCWSTR)fileName); 
++            file.open(ft_path((LPCWSTR)fileName)); 
+         }
+         
+ 
+@@ -4462,7 +4287,7 @@
+             
+             if (importCount>1)
+             {
+-                ::_itow_s(importCount, importCountText, 10, 10);
++                _itow_s(importCount, importCountText, 10, 10);
+                 wcscat_s(importCountText,TEXT(" snippets are imported."));
+             } else if (importCount==1)
+             {
+@@ -5461,32 +5286,10 @@
+     if (modifier !=0) generateKey(modifier,false);
+ }
+ 
+-void generateKey(int vk, bool keyDown) 
++void generateKey(int vk, bool keyDown)
+ {
+-    if (vk == 0) return;
+-
+-    KEYBDINPUT kb = {0};
+-    INPUT input = {0};
+-
+-    ZeroMemory(&kb, sizeof(KEYBDINPUT));
+-    ZeroMemory(&input, sizeof(INPUT));
+-
+-    if (keyDown)
+-    {
+-        kb.dwFlags = 0;
+-    } else
+-    {
+-        kb.dwFlags = KEYEVENTF_KEYUP;
+-    }
+-    kb.dwFlags |= KEYEVENTF_EXTENDEDKEY;
+-
+-    kb.wVk  = vk;
+-    input.type  = INPUT_KEYBOARD;
+-    input.ki  = kb;
+-    SendInput(1, &input, sizeof(input));
+-    ZeroMemory(&kb, sizeof(KEYBDINPUT));
+-    ZeroMemory(&input, sizeof(INPUT));
+-    return;
++    // Notepad++ for Linux: programs cannot send keystrokes to other windows (Wayland), so key
++    // hotspots do nothing
+ }
+ 
+ BOOL CALLBACK enumWindowsProc(HWND hwnd, LPARAM lParam)
+@@ -5552,103 +5355,8 @@
+ 
+ void httpToFile(TCHAR* server, TCHAR* request, TCHAR* requestType, TCHAR* pathWide)
+ {
+-    //TODO: should change the mouse cursor to waiting
+-    //TODO: should report error as a return value   
+-    DWORD dwSize = 0;
+-    DWORD dwDownloaded = 0;
+-    LPSTR pszOutBuffer;
+-    std::vector <std::string> vFileContent;
+-    BOOL  bResults = false;
+-    HINTERNET  hSession = NULL, 
+-               hConnect = NULL,
+-               hRequest = NULL;
+-    
+-    // Use WinHttpOpen to obtain a session handle.
+-    hSession = WinHttpOpen( L"WinHTTP",  
+-                            WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
+-                            WINHTTP_NO_PROXY_NAME, 
+-                            WINHTTP_NO_PROXY_BYPASS, 0);
+-
+-    // Specify an HTTP server.
+-    if (hSession)
+-        hConnect = WinHttpConnect( hSession, server,
+-                                   INTERNET_DEFAULT_HTTP_PORT, 0);
+-    
+-    // Create an HTTP request handle.
+-    if (hConnect)
+-        hRequest = WinHttpOpenRequest( hConnect, requestType, request,
+-                                       NULL, WINHTTP_NO_REFERER, NULL, 
+-                                       NULL);
+-    
+-    // Send a request.
+-    if (hRequest)
+-        bResults = WinHttpSendRequest( hRequest,
+-                                       WINHTTP_NO_ADDITIONAL_HEADERS,
+-                                       0, WINHTTP_NO_REQUEST_DATA, 0, 
+-                                       0, 0);
+-
+-    // End the request.
+-    if (bResults) bResults = WinHttpReceiveResponse( hRequest, NULL);
+-
+-    char* path;
+-    FILE * pFile;
+-    //TODO: move this default value part to the snippet triggering function
+-    if (_tcslen(pathWide) <= 0)
+-    {
+-        
+-        path = toCharArray(g_fttempPath);
+-    } else
+-    {
+-        path = toCharArray(pathWide);
+-    }
+-    pFile = fopen(path, "w+b"); 
+-        
+-    if (bResults)
+-    {
+-        do 
+-        {
+-            // Check for available data.
+-            dwSize = 0;
+-            if (!WinHttpQueryDataAvailable( hRequest, &dwSize))
+-            {
+-                showMessageBox(TEXT("Error in WinHttpQueryDataAvailable."));
+-            }
+-    
+-            // Allocate space for the buffer.
+-            pszOutBuffer = new char[dwSize+1];
+-    
+-            if (!pszOutBuffer)
+-            {
+-                showMessageBox(TEXT("Out of memory."));
+-                dwSize=0;
+-            } else
+-            {
+-                // Read the Data.
+-                ZeroMemory(pszOutBuffer, dwSize+1);
+-    
+-                if (!WinHttpReadData( hRequest, (LPVOID)pszOutBuffer, dwSize, &dwDownloaded))
+-                {
+-                    showMessageBox(TEXT("Error in WinHttpReadData."));
+-                } else
+-                {
+-                    fwrite(pszOutBuffer, (size_t)dwDownloaded, (size_t)1, pFile);
+-                }
+-    
+-                // Free the memory allocated to the buffer.
+-                delete [] pszOutBuffer;
+-            }
+-        } while (dwSize>0);
+-    }
+-    fclose (pFile);
+-
+-    delete [] path;
+-
+-    // Report any errors.
+-    if (!bResults) showMessageBox(TEXT("Error has occurred."));
+-    // Close any open handles.
+-    if (hRequest) WinHttpCloseHandle(hRequest);
+-    if (hConnect) WinHttpCloseHandle(hConnect);
+-    if (hSession) WinHttpCloseHandle(hSession);
++    // Notepad++ for Linux: the curl command fetches http://server/request (WinHTTP upstream)
++    if (!ft_http_to_file(server, request, pathWide)) showMessageBox(TEXT("Error has occurred."));
+ }
+ 
+ 
+@@ -6178,33 +5886,18 @@
+ 
+ LRESULT CALLBACK KeyboardProc(int ncode,WPARAM wparam,LPARAM lparam)
+ {
+-	if(ncode==0)
+-	{
+-		if((lparam & 0x80000000) == 0x00000000)
+-		{
+-            if ((sciFocus == 1) && (wparam == VK_TAB))
+-            {
+-                if( !(GetKeyState(VK_SHIFT)&0x8000) && !(GetKeyState(VK_CONTROL)&0x8000) && !(GetKeyState(VK_MENU)&0x8000) )
+-                {
+-                    tabActivate(); 
+-                }
+-            }
+-            
+-		}
+-	}
+-	return ( CallNextHookEx(hook,ncode,wparam,lparam) );//pass control to next hook in the hook chain.
++    return 0;
+ }
+ 
+ 
+ void installhook()
+ {
+-	hook = NULL;
+-	hook = SetWindowsHookEx(WH_KEYBOARD,KeyboardProc,(HINSTANCE)g_hModule,::GetCurrentThreadId());
++    // Notepad++ for Linux: Tab reaches FingerText through its menu shortcut (which the editor
++    // runs only while a document has the focus), so the compatibility hook is not needed
+ }
+ 
+ void removehook()
+ {
+-	UnhookWindowsHookEx(hook);
+ }
+ 
+ //void testThread( void* pParams )
+diff -ru ft-a/Utils/DebugUtils.cpp ft-b/Utils/DebugUtils.cpp
+--- a/Utils/DebugUtils.cpp	2026-12-01 12:49:45.400109576 +0000
++++ b/Utils/DebugUtils.cpp	2026-12-01 12:50:22.066851751 +0000
+@@ -114,7 +114,7 @@
+ {
+ 
+     long handle = reinterpret_cast<long>(input);
+-    alert(handle);
++    alert((double)handle);
+ }
+ 
+ void alert(double input)

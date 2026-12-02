@@ -1,0 +1,19 @@
+--- a/SRC/CapsTables.H	2026-11-30 14:26:46.000000000 +0000
++++ b/SRC/CapsTables.H	2026-11-30 18:21:08.880239317 +0000
+@@ -20,11 +20,11 @@
+ extern BOOL g_fOnNT;
+ 
+ #if 1 /* Destroy these macros to allow them to be functions instead */
+-#define IsCharUpperXW(wc) ((!BLOCKNT && g_fOnNT)?IsCharUpperW((wchar_t)(wc)):INTPACKEDBOOLEAN((wchar_t)(wc),ISCHARUPPERCTW,unsigned))
+-#define IsCharLowerXW(wc) ((!BLOCKNT && g_fOnNT)?IsCharLowerW((wchar_t)(wc)):INTPACKEDBOOLEAN((wchar_t)(wc),ISCHARLOWERCTW,unsigned))
+-#define IsCharAlphaNumericXW(wc) ((!BLOCKNT && g_fOnNT)?IsCharAlphaNumericW((wchar_t)(wc)):INTPACKEDBOOLEAN((wchar_t)(wc),ISCHARALPHANUMERICCTW,unsigned))
+-#define CharUpperXW(wc) ((!BLOCKNT && g_fOnNT)?((wchar_t)(unsigned)CharUpperW((wchar_t *)(unsigned)(wchar_t)(wc))):CHARUPPERCTW[(wchar_t)(wc)])
+-#define CharLowerXW(wc) ((!BLOCKNT && g_fOnNT)?((wchar_t)(unsigned)CharLowerW((wchar_t *)(unsigned)(wchar_t)(wc))):CHARLOWERCTW[(wchar_t)(wc)])
++#define IsCharUpperXW(wc) ((1)?IsCharUpperW((wchar_t)(wc)):INTPACKEDBOOLEAN((wchar_t)(wc),ISCHARUPPERCTW,unsigned))
++#define IsCharLowerXW(wc) ((1)?IsCharLowerW((wchar_t)(wc)):INTPACKEDBOOLEAN((wchar_t)(wc),ISCHARLOWERCTW,unsigned))
++#define IsCharAlphaNumericXW(wc) ((1)?IsCharAlphaNumericW((wchar_t)(wc)):INTPACKEDBOOLEAN((wchar_t)(wc),ISCHARALPHANUMERICCTW,unsigned))
++#define CharUpperXW(wc) ((1)?((wchar_t)(unsigned)CharUpperW((wchar_t *)(unsigned)(wchar_t)(wc))):CHARUPPERCTW[(wchar_t)(wc)])
++#define CharLowerXW(wc) ((1)?((wchar_t)(unsigned)CharLowerW((wchar_t *)(unsigned)(wchar_t)(wc))):CHARLOWERCTW[(wchar_t)(wc)])
+ extern unsigned *ISCHARUPPERCTW,*ISCHARLOWERCTW,*ISCHARALPHANUMERICCTW;
+ extern wchar_t *CHARUPPERCTW,*CHARLOWERCTW;
+ #else

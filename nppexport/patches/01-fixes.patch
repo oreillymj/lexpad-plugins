@@ -1,0 +1,55 @@
+diff -ru pe-a/src/HTMLExporter.cpp pe-b/src/HTMLExporter.cpp
+--- a/src/HTMLExporter.cpp	2026-12-01 09:50:45.315878134 +0000
++++ b/src/HTMLExporter.cpp	2026-12-01 09:50:45.354878188 +0000
+@@ -204,7 +204,8 @@
+ 
+ 		//print character, parse special ones
+ 		currentChar = buffer[(i*2)];
+-		nrCharsSinceLinebreak++;
++		if ((currentChar & 0xC0) != 0x80)
++			nrCharsSinceLinebreak++;
+ 		switch(currentChar) {
+ 			case '\r':
+ 				if (buffer[(i*2)+2] == '\n')
+diff -ru pe-a/src/RTFExporter.cpp pe-b/src/RTFExporter.cpp
+--- a/src/RTFExporter.cpp	2026-12-01 09:50:45.315878134 +0000
++++ b/src/RTFExporter.cpp	2026-12-01 09:50:45.354878188 +0000
+@@ -50,10 +50,12 @@
+ 				if (testChar < 0x80 || !isUnicode)
+ 					totalBytesNeeded += 1;	// 'char'
+ 				else {
+-					totalBytesNeeded += 8;	// '\u#####?
++					totalBytesNeeded += 16;	// '\u#####?' (twice for a surrogate pair)
+ 					i++;
+ 					if (testChar >= 0xE0)
+ 						i++;
++					if (testChar >= 0xF0)
++						i++;
+ 				}
+ 
+ 				break;
+@@ -167,7 +169,7 @@
+ 				}
+ 			}
+ 			if (styles[lastStyle].italic != styles[prevStyle].italic) {
+-				if (styles[lastStyle].underlined) {
++				if (styles[lastStyle].italic) {
+ 					currentBufferOffset += sprintf(clipbuffer+currentBufferOffset, "\\i");
+ 				} else {
+ 					currentBufferOffset += sprintf(clipbuffer+currentBufferOffset, "\\i0");
+@@ -209,6 +211,15 @@
+ 				if (currentChar > 0x7F && isUnicode) {	//this may be some UTF-8 character, so parse it as such
+ 					unicodeValue.value = 0;
+ 
++					if (currentChar >= 0xF0) {
++						unsigned int cp = ((0x07 & currentChar) << 18);
++						i++; currentChar = buffer[(i*2)]; cp |= ((0x3F & currentChar) << 12);
++						i++; currentChar = buffer[(i*2)]; cp |= ((0x3F & currentChar) << 6);
++						i++; currentChar = buffer[(i*2)]; cp |= (0x3F & currentChar);
++						cp -= 0x10000;
++						currentBufferOffset += sprintf(clipbuffer+currentBufferOffset, "\\u%d?\\u%d?", (short)(0xD800 + (cp >> 10)), (short)(0xDC00 + (cp & 0x3FF)));
++						break;
++					}
+ 					if (currentChar < 0xE0) {
+ 						unicodeValue.value  = ((0x1F & currentChar) << 6);
+ 						i++; currentChar = buffer[(i*2)];

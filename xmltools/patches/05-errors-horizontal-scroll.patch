@@ -1,0 +1,34 @@
+--- a/ToolsErrors.cpp	2026-11-30 14:11:27.173532115 +0000
++++ b/ToolsErrors.cpp	2026-11-30 14:11:36.748541765 +0000
+@@ -53,27 +53,15 @@
+         }
+ 
+         ::SendMessage(view, SCI_GOTOLINE, line - 1, 0);
+-
+-        // scroll horizontally to make column hofs visible
+-        size_t width = 0;
+-        if (width == 0) {
+-            char *tmpbuffer = new char[wofs + sizeof(char)];
+-            memset(tmpbuffer, ' ', wofs + sizeof(char));
+-            tmpbuffer[wofs] = '\0';
+-            width = (size_t) ::SendMessage(view, SCI_TEXTWIDTH, 32, reinterpret_cast<LPARAM>(tmpbuffer));
+-            delete[] tmpbuffer;
+-        }
++        // scroll horizontally only when the annotation does not fit; wofs is its width in pixels
++        // (including the indentation that aligns it under the error column)
+         size_t margins = (size_t) ::SendMessage(view, SCI_GETMARGINS, 0, 0);
+         size_t wmargin = 0;
+         for (size_t i = 0; i < margins; ++i) {
+             wmargin += (size_t) ::SendMessage(view, SCI_GETMARGINWIDTHN, i, 0);
+         }
+-
+-        if (width + wofs > ((size_t)rect.right - (size_t)rect.left - wmargin)) {
+-            // error message goes out of the bounding box
+-            size_t scroll = width + wofs - ((size_t)rect.right - (size_t)rect.left - wmargin);
+-            ::SendMessage(view, SCI_SETXOFFSET, (int)scroll, 0);
+-        }
++        size_t avail = (size_t)rect.right - (size_t)rect.left - wmargin;
++        ::SendMessage(view, SCI_SETXOFFSET, wofs > avail ? (int)(wofs - avail) : 0, 0);
+     }
+     catch (...) {}
+ }

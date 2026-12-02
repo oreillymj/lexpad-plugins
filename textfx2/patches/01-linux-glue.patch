@@ -1,0 +1,80 @@
+--- a/SRC/NPPTextFX.cpp	2026-11-30 18:21:08.833239249 +0000
++++ b/SRC/NPPTextFX.cpp	2026-11-30 18:21:08.878239314 +0000
+@@ -592,7 +592,7 @@
+ #ifdef __WATCOMC__
+     memcpy(&ap[0],&ap2[0],sizeof(ap[0])); /* It appears that vsnprintf() increments ap[0] which we don't want. What a buggy compiler! */
+ #else
+-    ap=ap2;
++    va_copy(ap,ap2);
+ #endif
+     //memset(dest1+destlen1,'@',destsz1-destlen1); dest1[destsz1]='?'; // beyond string
+   }
+@@ -700,7 +700,7 @@
+ #ifdef __WATCOMC__
+     memcpy(&ap[0],&ap2[0],sizeof(ap[0]));
+ #else
+-     ap=ap2;
++     va_copy(ap,ap2);
+ #endif
+     dest1=*dest+destlen1; // not used on the first pass, prevents compiler warnings
+     for(lastch='\0',cx=(char *)format; *cx; cx++) {
+@@ -4055,7 +4055,7 @@
+ // SECTION: END
+ // SECTION: Beginning of Windows Only Library Functions
+ 
+-#include "Scintilla\UniConversion.h" /* REM this out to use the Windows routines */
++#include "Scintilla/UniConversion.h" /* REM this out to use the Windows routines */
+ // returns malloc() clipboard text in UTF-8 or ANSI which the caller is expected to free
+ // returns NULL if unable or the clipboard is empty
+ // writes size to *size, which may be NULL if the caller does not need to know the size
+@@ -4500,7 +4500,7 @@
+ /* CSIDLX_TEXTFXINIFILE must be called early to ensure that these global values are set properly */
+ 
+ //MODIF Harry: Remove custom doLocalConf check and use NPPM_GETCONFIGDIR (safer)
+-EXTERNC unsigned NPPGetSpecialFolderLocationarm(int nFolder,const char *szName,char **pszFolder,unsigned *puFolderSz,unsigned *puFolderLen,const char *szAppend) {
++EXTERNC unsigned NPPGetSpecialFolderLocationarm_win(int nFolder,const char *szName,char **pszFolder,unsigned *puFolderSz,unsigned *puFolderLen,const char *szAppend) {
+   unsigned uFolderLen=0;
+   if (*pszFolder) (*pszFolder)[0]='\0';
+   if (szName) {
+@@ -6685,6 +6685,9 @@
+ // Rearrange the plugin menu and apply separator mods
+ // new feature: ! makes menu item disappear
+ EXTERNC PFUNCPLUGINCMD pfbuildmenu(void) {
++#ifdef NPP_LINUX
++  return;   /* tfxLinuxBuildMenu() in tfx_linux.cpp */
++#endif
+   struct _MENUWALK mx;
+   mx.szBuf=NULL; mx.cbBuf=0;
+ #ifdef _WIN64
+@@ -7349,7 +7352,7 @@
+ #if NPPDEBUG /* { */
+   NPPTEXT(" (debug)")
+ #endif /* } */
+-  NPPTEXT(" Characters");
++  NPPTEXT("");
+ }
+ 
+ // The getFuncsArray function gives Notepad++ plugins system the pointer FuncItem Array
+@@ -7426,7 +7429,12 @@
+ 
+ // If you don't need get the notification from Notepad++,
+ // just let it be empty.
++EXTERNC void tfxLinuxBuildMenu(void); EXTERNC void tfxLinuxShutdown(void);
+ extern "C" __declspec(dllexport) void beNotified(struct SCNotification *notifyCode) {
++#ifdef NPP_LINUX
++  if (notifyCode->nmhdr.code == NPPN_READY) tfxLinuxBuildMenu();
++  if (notifyCode->nmhdr.code == NPPN_SHUTDOWN) tfxLinuxShutdown();
++#endif
+   static unsigned runonce=0;
+   static unsigned prevline;
+   static BOOL block=FALSE;
+@@ -7778,7 +7786,9 @@
+   case DLL_PROCESS_DETACH:
+     //MessageBox(0 , "DLL_PROCESS_DETACH",PLUGIN_NAME, MB_OK|MB_ICONINFORMATION);
+     NPPSubclassProc_close(); freeallIDLOOKUP();
++#ifndef NPP_LINUX /* saved at NPPN_SHUTDOWN */
+     iniSaveSettings(/*g_pszPluginpath,*/TRUE);
++#endif
+     if (g_fLoadonce) CloseHandle(g_fLoadonce);
+ #if ENABLE_FINDREPLACE
+     PopFindReplaceDlgInit(TRUE/*,g_pszPluginpath*/);
