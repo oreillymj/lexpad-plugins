@@ -1,5 +1,9 @@
 # NotepadPP_Linux: plugins
 
+> **Disclaimer: this project is not endorsed, supported or maintained in any way by the original
+> developers of the [upstream editor](https://github.com/notepad-plus-plus/notepad-plus-plus).
+> Please don't report problems with it to them.**
+
 Native Linux (GTK 3) ports of [upstream editor](https://github.com/notepad-plus-plus/notepad-plus-plus) plugins, for NotepadPP_Linux, the Linux
 editor in the `linux/` folder of the [NotepadPP_Linux repository](https://github.com/oreillymj/notepad-plus-plus/tree/linux-port). This repository is that folder's
 `plugins` submodule: the editor builds without it, and with it the packages bundle the plugins.
