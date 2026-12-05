@@ -1,15 +1,15 @@
 # NotepadPP_Linux: plugins
 
-Native Linux (GTK 3) ports of Notepad++ plugins, for NotepadPP_Linux, the Linux editor derived from Notepad++ in the
-`linux/` folder of the notepad-plus-plus repository. This repository is that folder's
+Native Linux (GTK 3) ports of [upstream editor](https://github.com/notepad-plus-plus/notepad-plus-plus) plugins, for NotepadPP_Linux, the Linux
+editor in the `linux/` folder of the [NotepadPP_Linux repository](https://github.com/oreillymj/notepad-plus-plus/tree/linux-port). This repository is that folder's
 `plugins` submodule: the editor builds without it, and with it the packages bundle the plugins.
 
 ## How the ports work
 
-Notepad++ plugins are rebuilt from their own sources as Linux shared objects. A plugin keeps its
-Notepad++ plugin interface (`setInfo`, `getFuncsArray`, `beNotified`, `messageProc`) and keeps
-talking to the editor with `SendMessage()` — `NPPM_*` to the Notepad++ handle, `SCI_*` to Scintilla.
-The SDK (`linux/sdk/include` in notepad-plus-plus) provides a small `windows.h` stand-in plus Notepad++'s own `PluginInterface.h`,
+Upstream editor's ([GitHub](https://github.com/notepad-plus-plus/notepad-plus-plus)) plugins are rebuilt from their own sources as Linux shared
+objects. A plugin keeps a compatible plugin interface (`setInfo`, `getFuncsArray`, `beNotified`, `messageProc`) and keeps
+talking to the editor with `SendMessage()` — `NPPM_*` to the editor's main window handle, `SCI_*` to Scintilla.
+The SDK (`linux/sdk/include` in the NotepadPP_Linux repository) provides a small `windows.h` stand-in plus the upstream editor's own `PluginInterface.h`,
 `Notepad_plus_msgs.h` and `menuCmdID.h`; the editor implements the messages and the few Win32 calls
 plugins use (`MessageBox`, `ShellExecute`, `MultiByteToWideChar`...). Win32 dialogs aren't emulated:
 those parts of a plugin are rewritten in GTK (`<name>/linux/`).
@@ -44,7 +44,7 @@ overrides the packaged one) and `/usr/lib/notepadpp-linux/plugins/<Name>/<Name>.
 Plugins › Installed Plugins... lists what was loaded.
 
 Porting another plugin: copy `indentbyfold/build.sh`, point it at the plugin's repository,
-replace the plugin's bundled copies of the Notepad++ headers with forwarders to the SDK ones (as
+replace the plugin's bundled copies of the upstream editor's headers with forwarders to the SDK ones (as
 the existing scripts do), and rewrite any Win32 dialogs in GTK (`GTK_WINDOW(nppData._nppHandle)` is
 the editor window). `NPP_DEBUG=1 notepadpp-linux` prints the plugins and commands that were loaded, and
 `NPP_RUN_PLUGIN_CMD="Plugin/Item" notepadpp-linux file` runs a plugin command after start-up.
