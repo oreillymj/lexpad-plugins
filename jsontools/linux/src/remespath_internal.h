@@ -1,4 +1,4 @@
-// JsonTools for Notepad++ for Linux: RemesPath internals shared by the parser/evaluator
+// JsonTools for NotepadPP_Linux: RemesPath internals shared by the parser/evaluator
 // (remespath.cpp) and the function library (remespath_functions.cpp).
 #pragma once
 

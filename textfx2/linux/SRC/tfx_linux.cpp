@@ -1,4 +1,4 @@
-// TextFX2 for Notepad++ for Linux: Win32 memory-handle and clipboard stand-ins (GTK clipboard).
+// TextFX2 for NotepadPP_Linux: Win32 memory-handle and clipboard stand-ins (GTK clipboard).
 // The clipboard holds UTF-8 text (CF_TEXT); CF_UNICODETEXT is reported as unavailable so TextFX
 // uses its byte-oriented paths (Windows' UTF-16 wchar_t layout does not apply here). The
 // rectangular-selection marker format is remembered for the text TextFX itself put there.

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the Notepad++ for Linux plugins into <build>/plugins/<Name>/<Name>.so.
+# Builds the NotepadPP_Linux plugins into <build>/plugins/<Name>/<Name>.so.
 # usage: build-all.sh [plugin-dir-name ...]     (default: every <name>/build.sh)
 # Each plugin's upstream source is fetched with git on first use (cached in <build>/plugins-src).
 # Run from a notepad-plus-plus checkout's linux/plugins submodule (the editor's Makefile does), or

@@ -1,4 +1,4 @@
-// XML Tools for Notepad++ for Linux: debug log (Plugins > XML Tools > Debug window...).
+// XML Tools for NotepadPP_Linux: debug log (Plugins > XML Tools > Debug window...).
 // Same API as upstream's Debug.cpp; the lines go to a GTK window instead of an MFC dialog.
 #include "StdAfx.h"
 #include "Debug.h"

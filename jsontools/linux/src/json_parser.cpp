@@ -1,4 +1,4 @@
-// JsonTools for Notepad++ for Linux: lenient JSON parser (see json_parser.h).
+// JsonTools for NotepadPP_Linux: lenient JSON parser (see json_parser.h).
 // A port of JsonTools' JsonParser (Apache-2.0): the same error recovery (e.g. a ':' inside an
 // array is taken as a missing ']'), lint messages, severities and partial results on fatal
 // errors. It works on UTF-8 bytes, so positions are byte offsets (= Scintilla positions).

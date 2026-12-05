@@ -1,4 +1,4 @@
-// XML Tools for Notepad++ for Linux: XSL transformation window (GTK), same interface as upstream's
+// XML Tools for NotepadPP_Linux: XSL transformation window (GTK), same interface as upstream's
 // CXSLTransformDlg.
 #pragma once
 #include "StdAfx.h"

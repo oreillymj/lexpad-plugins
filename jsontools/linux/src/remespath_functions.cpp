@@ -1,4 +1,4 @@
-// JsonTools for Notepad++ for Linux: the RemesPath function library.
+// JsonTools for NotepadPP_Linux: the RemesPath function library.
 // Ports the functions of JsonTools' RemesPathFunctions.cs (Apache-2.0) with the same semantics.
 // String lengths and indices count UTF-16 code units, as in the .NET original.
 #include "remespath_internal.h"

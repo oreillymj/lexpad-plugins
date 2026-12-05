@@ -1,4 +1,4 @@
-// XML Tools for Notepad++ for Linux: the Report helper class (messages, log, string conversion)
+// XML Tools for NotepadPP_Linux: the Report helper class (messages, log, string conversion)
 // with the same interface as upstream minus the COM BSTR/VARIANT helpers.
 // Differences on Linux: wchar_t is UTF-32, the editor's Scintilla buffers are always UTF-8 (so the
 // char <-> wchar_t casts are UTF-8 whatever the file encoding), and Windows-style wide printf

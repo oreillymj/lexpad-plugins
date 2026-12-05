@@ -1,4 +1,4 @@
-// JSON Viewer for Notepad++ for Linux: the docked JSON panel, as a GTK widget.
+// JSON Viewer for NotepadPP_Linux: the docked JSON panel, as a GTK widget.
 // Same public interface as the Win32 JsonViewDlg; the docking is done by the editor through
 // NPPM_DMMREGASDCKDLG / NPPM_DMMSHOW / NPPM_DMMHIDE with the panel's GtkWidget as hClient.
 #pragma once

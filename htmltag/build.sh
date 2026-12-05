@@ -1,5 +1,5 @@
 #!/bin/bash
-# HTML Tag (https://github.com/rdipardo/nppHTMLTag, MPL-2.0) for Notepad++ for Linux: tag
+# HTML Tag (https://github.com/rdipardo/nppHTMLTag, MPL-2.0) for NotepadPP_Linux: tag
 # jumping and selection, HTML entity and Unicode escape encoding/decoding, entity and emoji
 # auto-completion. Upstream's C++ is built as it is against the Win32 stand-ins (the SDK in notepad-plus-plus linux/sdk);
 # patches/ adapt the paths, and linux/ replaces the About dialog (GTK) and the menu-language

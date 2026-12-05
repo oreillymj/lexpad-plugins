@@ -1,4 +1,4 @@
-// YAML Tools for Notepad++ for Linux: Kubernetes manifest checks.
+// YAML Tools for NotepadPP_Linux: Kubernetes manifest checks.
 // Every document of a multi-document file ("---" separated, as kubectl apply takes them) is a
 // separate resource and is checked on its own; duplicates are found across documents.
 //   - structure: apiVersion, kind and metadata.name (or generateName) present; List items

@@ -1,4 +1,4 @@
-// JSON Viewer for Notepad++ for Linux: About box (GTK), with the text of JSON Viewer's Win32 one.
+// JSON Viewer for NotepadPP_Linux: About box (GTK), with the text of JSON Viewer's Win32 one.
 #include "AboutDlg.h"
 #include <gtk/gtk.h>
 

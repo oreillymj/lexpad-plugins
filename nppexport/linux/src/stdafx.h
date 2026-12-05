@@ -1,4 +1,4 @@
-// NppExport for Notepad++ for Linux: replaces upstream's stdafx.h. The exporters build their
+// NppExport for NotepadPP_Linux: replaces upstream's stdafx.h. The exporters build their
 // output in a Win32 global memory block; here that is plain heap memory, and the clipboard
 // format registration is not needed (npp_export_linux.cpp offers text/html, text/rtf, text/plain).
 #pragma once

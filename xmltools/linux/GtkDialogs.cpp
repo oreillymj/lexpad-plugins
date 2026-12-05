@@ -1,4 +1,4 @@
-// XML Tools for Notepad++ for Linux: GTK versions of the plugin's MFC dialogs.
+// XML Tools for NotepadPP_Linux: GTK versions of the plugin's MFC dialogs.
 // Contents, messages and actions follow upstream's dialogs (by Nicolas Crittin, GPL-3.0-or-later):
 // XPathEvalDlg, XSLTransformDlg, SelectFileDlg, MessageDlg, OptionsDlg, AboutBoxDlg, DebugDlg.
 #include "StdAfx.h"
@@ -654,7 +654,7 @@ void gtkdlg::showAbout()
 	gtk_box_set_spacing(GTK_BOX(c), 6);
 	std::string text = "<b>XML Tools Plugin</b>\nversion " + u8(XMLTOOLS_VERSION_NUMBER) + "\n" + u8(XMLTOOLS_VERSION_STATUS) +
 		"\n\nXML engine: libxml2 " LIBXML_DOTTED_VERSION ", libxslt " LIBXSLT_DOTTED_VERSION
-		"\n\nBy Nicolas Crittin and the XML Tools contributors\nLinux port for Notepad++ for Linux";
+		"\n\nBy Nicolas Crittin and the XML Tools contributors\nLinux port for NotepadPP_Linux";
 	GtkWidget* l = gtk_label_new(nullptr);
 	gtk_label_set_markup(GTK_LABEL(l), text.c_str());
 	gtk_label_set_justify(GTK_LABEL(l), GTK_JUSTIFY_CENTER);

@@ -1,5 +1,5 @@
 #!/bin/bash
-# FingerText (https://github.com/erinata/FingerText, MIT) for Notepad++ for Linux: tab-triggered
+# FingerText (https://github.com/erinata/FingerText, MIT) for NotepadPP_Linux: tab-triggered
 # snippets with hotspots, the SnippetDock, snippet insertion dialog and .ftd import/export.
 # Upstream's engine (PluginDefinition.cpp, config, DuckEval, its bundled SQLite) is built as it
 # is against the Win32 stand-ins (the SDK in notepad-plus-plus linux/sdk), with patches/ for the Linux differences; linux/

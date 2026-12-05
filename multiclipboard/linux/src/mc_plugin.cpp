@@ -1,4 +1,4 @@
-// MultiClipboard for Notepad++ for Linux (GTK), after LoonyChewy's MultiClipboard 2.1 for
+// MultiClipboard for NotepadPP_Linux (GTK), after LoonyChewy's MultiClipboard 2.1 for
 // Notepad++ (GPL v2 or later): keeps the most recently copied texts and pastes them back.
 //
 //  - the list: text copied in Notepad++ and, optionally, in other programs (all of it, or only
@@ -252,7 +252,7 @@ void gotClipboard(GtkClipboard*, GtkSelectionData* sel, gpointer fromOther)
 		std::string c = comparable(it.text);
 		if (c == g_selectionAtChange || c == selectedText() || c == g_lastCut) fromOther = nullptr;
 	}
-	if (g_getenv("NPP_DEBUG")) g_printerr("MultiClipboard: clipboard text (%zu bytes) %s\n", it.text.size(), fromOther ? "from another program" : "copied in Notepad++");
+	if (g_getenv("NPP_DEBUG")) g_printerr("MultiClipboard: clipboard text (%zu bytes) %s\n", it.text.size(), fromOther ? "from another program" : "copied in the editor");
 	if (fromOther && !g_set.copyFromOther) return;
 	if (fromOther && g_set.onlyWhenPasted) {
 		g_pendingOther = it.text;
@@ -965,7 +965,7 @@ void showOptions()
 	GtkWidget* persist = check("Persist clipboard list across sessions", g_set.saveSession);
 	heading("System clipboard");
 	GtkWidget* other = check("Copy text from other programs", g_set.copyFromOther);
-	GtkWidget* onlyPaste = check("But only when pasted into Notepad++", g_set.onlyWhenPasted, 36);
+	GtkWidget* onlyPaste = check("But only when pasted into the editor", g_set.onlyWhenPasted, 36);
 	GtkWidget* ignoreLarge = check("Do not copy large text", g_set.ignoreLarge);
 	GtkWidget* largeSize = spin("Large text size (bytes)", g_set.largeSize, 100, 100000000);
 	heading("Paste menu");
@@ -1033,7 +1033,7 @@ void cmdAbout()
 		"next one; releasing Ctrl keeps it.\n"
 		"Options: list size, text copied in other programs, auto copy of the selection, middle click "
 		"paste, keeping the list between sessions.\n\n"
-		"After MultiClipboard 2.1 for Notepad++ by LoonyChewy (GPL). Notepad++ for Linux version.");
+		"After MultiClipboard 2.1 for Notepad++ by LoonyChewy (GPL). NotepadPP_Linux version.");
 	gtk_window_set_title(GTK_WINDOW(d), "About MultiClipboard");
 	gtk_dialog_run(GTK_DIALOG(d));
 	gtk_widget_destroy(d);

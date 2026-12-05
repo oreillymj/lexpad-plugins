@@ -1,4 +1,4 @@
-// Datamodder File Tools for Notepad++ for Linux: settings and About dialogs in GTK.
+// Datamodder File Tools for NotepadPP_Linux: settings and About dialogs in GTK.
 // Same pages, options, profiles and messages as the Win32 settings_dialog.cpp of
 // https://github.com/dm-utils/filetools (MIT licence); the profile JSON helpers are unchanged.
 #include <windows.h>
@@ -37,7 +37,7 @@ bool confirm_format_on_save(HWND owner)
 	           L"Format on Save reindents a file every time you save it.\n\n"
 	           L"Only files with the extension .yaml or .yml are reindented. "
 	           L"All other files are left untouched.\n\n"
-	           L"This option switches itself off again when Notepad++ restarts.\n\n"
+	           L"This option switches itself off again when the editor restarts.\n\n"
 	           L"Turn Format on Save on?",
 	           L"Datamodder File Tools - Format on Save",
 	           MB_OKCANCEL | MB_ICONWARNING | MB_DEFBUTTON2) == IDOK;
@@ -458,7 +458,7 @@ void show_about_dialog(HWND parent)
 	gtk_about_dialog_set_program_name(GTK_ABOUT_DIALOG(dlg), "Datamodder File Tools");
 	gtk_about_dialog_set_version(GTK_ABOUT_DIALOG(dlg), FILETOOLS_VERSION);
 	gtk_about_dialog_set_comments(GTK_ABOUT_DIALOG(dlg),
-	    "Tidy, validate and convert YAML, JSON and CSV directly in Notepad++.\n\n"
+	    "Tidy, validate and convert YAML, JSON and CSV directly in the editor.\n\n"
 	    "Features:\n"
 	    "- Reindent / tidy YAML (Ctrl+Alt+Y)\n"
 	    "- JSON: pretty-print, minify, sort keys, escape/unescape\n"

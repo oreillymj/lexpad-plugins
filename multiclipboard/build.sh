@@ -1,5 +1,5 @@
 #!/bin/bash
-# MultiClipboard for Notepad++ for Linux. Upstream (LoonyChewy's MultiClipboard 2.1 unicode,
+# MultiClipboard for NotepadPP_Linux. Upstream (LoonyChewy's MultiClipboard 2.1 unicode,
 # https://sourceforge.net/projects/npp-plugins/files/MultiClipboard/, GPL v2+) is built on Win32
 # list/edit controls, window subclassing and OLE drag and drop, so it is reimplemented in GTK in
 # linux/src/mc_plugin.cpp with the same commands, shortcuts, options (and option names in its

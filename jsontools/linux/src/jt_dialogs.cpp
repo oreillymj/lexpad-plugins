@@ -1,4 +1,4 @@
-// JsonTools for Notepad++ for Linux: settings, JSON to CSV and About dialogs.
+// JsonTools for NotepadPP_Linux: settings, JSON to CSV and About dialogs.
 #include "jt_plugin.h"
 #include "tabularizer.h"
 
@@ -180,7 +180,7 @@ void jsonToCsvDialog(const JP& json)
 
 void aboutDialog()
 {
-	GtkWidget* d = gtk_message_dialog_new(mainWindow(), GTK_DIALOG_MODAL, GTK_MESSAGE_INFO, GTK_BUTTONS_OK, "JsonTools for Notepad++ for Linux");
+	GtkWidget* d = gtk_message_dialog_new(mainWindow(), GTK_DIALOG_MODAL, GTK_MESSAGE_INFO, GTK_BUTTONS_OK, "JsonTools for NotepadPP_Linux");
 	gtk_window_set_title(GTK_WINDOW(d), "About JsonTools");
 	gtk_message_dialog_format_secondary_markup(GTK_MESSAGE_DIALOG(d),
 		"A C++/GTK reimplementation of <a href=\"https://github.com/molsonkiko/JsonToolsNppPlugin\">JsonTools</a> "

@@ -6,7 +6,7 @@
 #   3. compiles the sources with $PLUGIN_CXXFLAGS and calls link_plugin <Name> <objects...>
 # Output: <build>/plugins/<Name>/<Name>.so, the layout the editor loads from.
 #
-# The plugins build against the Notepad++ for Linux plugin SDK and Scintilla headers of a
+# The plugins build against the NotepadPP_Linux plugin SDK and Scintilla headers of a
 # notepad-plus-plus checkout. As its linux/plugins submodule, this repository finds them itself;
 # elsewhere, set NPP_LINUX to the checkout's linux/ folder. Environment:
 #   NPP_LINUX       the notepad-plus-plus checkout's linux/ folder (default: the folder above this one)
@@ -21,7 +21,7 @@ NPP_ROOT=$(cd "$NPP_LINUX/.." && pwd)
 SDK="$NPP_LINUX/sdk"
 SCI_INCLUDE="$NPP_ROOT/scintilla/include"
 if [ ! -f "$SDK/include/npp_linux.h" ] || [ ! -f "$SCI_INCLUDE/Scintilla.h" ]; then
-	echo "Notepad++ for Linux SDK not found in $NPP_LINUX: build from a notepad-plus-plus checkout" \
+	echo "NotepadPP_Linux SDK not found in $NPP_LINUX: build from a notepad-plus-plus checkout" \
 	     "(linux/plugins submodule), or set NPP_LINUX to its linux/ folder" >&2
 	exit 1
 fi

@@ -1,4 +1,4 @@
-// XML Tools for Notepad++ for Linux: error list window (GTK), same interface as upstream's CMessageDlg.
+// XML Tools for NotepadPP_Linux: error list window (GTK), same interface as upstream's CMessageDlg.
 #pragma once
 #include "StdAfx.h"
 

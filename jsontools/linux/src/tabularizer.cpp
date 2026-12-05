@@ -1,4 +1,4 @@
-// JsonTools for Notepad++ for Linux: JSON to CSV (see tabularizer.h).
+// JsonTools for NotepadPP_Linux: JSON to CSV (see tabularizer.h).
 #include "tabularizer.h"
 #include <glib.h>
 #include <algorithm>

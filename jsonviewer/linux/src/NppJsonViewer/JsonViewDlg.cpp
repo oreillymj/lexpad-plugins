@@ -1,4 +1,4 @@
-// JSON Viewer for Notepad++ for Linux: the docked JSON panel (GTK).
+// JSON Viewer for NotepadPP_Linux: the docked JSON panel (GTK).
 // The JSON logic (format, compress, sort, validate, "undefined" handling, tree search, node paths)
 // is JSON Viewer's own (https://github.com/NPP-JSONViewer/JSON-Viewer, MIT licence); only the
 // Win32 dialog/control code is replaced by GTK widgets.

@@ -1,5 +1,5 @@
 /*
- * ComparePlus for Notepad++ for Linux: About dialog (GTK).
+ * ComparePlus for NotepadPP_Linux: About dialog (GTK).
  * Contents as in ComparePlus's Win32 AboutDialog (Copyright (C) 2016-2026 Pavel Nedev, GPL-3.0-or-later).
  */
 #include "AboutDialog.h"
@@ -44,7 +44,7 @@ UINT AboutDialog::doDialog()
 	centred(f, "Build time: " __DATE__);
 	centred(f, "Author:  Pavel Nedev");
 	centred(f, "ComparePlus is based on Compare plugin by\nTy Landercasper and Jean-S\xC3\xA9" "bastien Leroy");
-	centred(f, "Linux port for Notepad++ for Linux");
+	centred(f, "Linux port for NotepadPP_Linux");
 
 	f = frame(c, "External libraries");
 	centred(f, esc("LibGit2: " + (_libGit2Ver.empty() ? std::string("N/A") : u8(_libGit2Ver))));

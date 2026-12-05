@@ -1,5 +1,5 @@
 /*
- * ComparePlus for Notepad++ for Linux: Navigation bar (GTK).
+ * ComparePlus for NotepadPP_Linux: Navigation bar (GTK).
  * Logic follows ComparePlus's Win32 NavDialog.cpp (Copyright (C) 2016-2026 Pavel Nedev,
  * GPL-3.0-or-later): each view's diff markers are reduced to one colour per "bitmap line",
  * drawn scaled to the panel height, with the visible part of each view shown as a selector.

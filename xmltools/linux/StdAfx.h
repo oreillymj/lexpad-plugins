@@ -1,4 +1,4 @@
-// XML Tools for Notepad++ for Linux: replaces the MFC precompiled header.
+// XML Tools for NotepadPP_Linux: replaces the MFC precompiled header.
 // Provides the Win32 stand-ins (SDK windows.h), a small CStringW (the only MFC class the shared
 // tool code uses) and a clipboard stand-in for the Get-current-XPath command.
 #pragma once

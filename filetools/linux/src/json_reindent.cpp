@@ -1,4 +1,4 @@
-// Notepad++ for Linux: JSON re-indent for Datamodder File Tools (see json_reindent.h).
+// NotepadPP_Linux: JSON re-indent for Datamodder File Tools (see json_reindent.h).
 #include "json_reindent.h"
 #include <vector>
 

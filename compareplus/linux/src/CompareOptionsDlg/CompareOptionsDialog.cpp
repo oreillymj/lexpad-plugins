@@ -1,5 +1,5 @@
 /*
- * ComparePlus for Notepad++ for Linux: Compare Options dialog (GTK).
+ * ComparePlus for NotepadPP_Linux: Compare Options dialog (GTK).
  * Options, regex validation and regex history as in ComparePlus's Win32 CompareOptionsDialog.cpp
  * (Copyright (C) 2016-2026 Pavel Nedev, GPL-3.0-or-later).
  */

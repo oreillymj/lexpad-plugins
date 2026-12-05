@@ -1,4 +1,4 @@
-// JsonTools for Notepad++ for Linux: the plugin (menus, settings, editor access, panels).
+// JsonTools for NotepadPP_Linux: the plugin (menus, settings, editor access, panels).
 // The JSON engine (jnode, json_parser, remespath, schema_validator, tabularizer, yaml_dump)
 // is independent of Notepad++; this layer connects it to the editor with GTK panels/dialogs.
 #pragma once

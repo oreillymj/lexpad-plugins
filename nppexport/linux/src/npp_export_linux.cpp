@@ -1,4 +1,4 @@
-// NppExport for Notepad++ for Linux: the plugin interface and the GTK parts (save dialog,
+// NppExport for NotepadPP_Linux: the plugin interface and the GTK parts (save dialog,
 // clipboard, font metrics). Replaces upstream's NppExport.cpp; the exporters are upstream's.
 #include "stdafx.h"
 #include <PluginInterface.h>
@@ -252,7 +252,7 @@ void doAbout()
 		"Exports the document, or the selection, with its syntax colours to RTF or HTML, as a file "
 		"or on the clipboard (\"Copy all formats\" puts HTML, RTF and plain text there together).\n\n"
 		"Copy commands use the selection when there is one, otherwise the whole document.\n\n"
-		"Upstream: github.com/chcg/NPP_ExportPlugin (GPL). Notepad++ for Linux port.");
+		"Upstream: github.com/chcg/NPP_ExportPlugin (GPL). NotepadPP_Linux port.");
 	gtk_window_set_title(GTK_WINDOW(d), "About NppExport");
 	gtk_dialog_run(GTK_DIALOG(d));
 	gtk_widget_destroy(d);

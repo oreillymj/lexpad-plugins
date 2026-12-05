@@ -1,4 +1,4 @@
-// Datamodder File Tools for Notepad++ for Linux: Parquet via the duckdb command-line program.
+// Datamodder File Tools for NotepadPP_Linux: Parquet via the duckdb command-line program.
 // Same queries and behaviour as the Windows parquet_tools.cpp of https://github.com/dm-utils/filetools
 // (MIT licence); processes and temporary files use GLib instead of CreateProcess / Win32 files.
 #include <glib.h>

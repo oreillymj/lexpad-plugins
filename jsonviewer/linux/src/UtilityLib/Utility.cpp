@@ -1,4 +1,4 @@
-// JSON Viewer for Notepad++ for Linux: the CUtility helpers that the shared JSON Viewer code uses
+// JSON Viewer for NotepadPP_Linux: the CUtility helpers that the shared JSON Viewer code uses
 // (file-system helpers via GLib). Win32-only helpers (tooltips, edit controls...) are not needed by
 // the GTK user interface and are not built.
 #include "Utility.h"

@@ -1,4 +1,4 @@
-// JSON Viewer for Notepad++ for Linux: About box (GTK).
+// JSON Viewer for NotepadPP_Linux: About box (GTK).
 #pragma once
 #include "Define.h"
 

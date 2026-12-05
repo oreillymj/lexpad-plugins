@@ -1,4 +1,4 @@
-// JSON Viewer for Notepad++ for Linux: GTK tree. Node name/key/value/path logic follows the
+// JSON Viewer for NotepadPP_Linux: GTK tree. Node name/key/value/path logic follows the
 // Win32 TreeViewCtrl.cpp of JSON Viewer (https://github.com/NPP-JSONViewer/JSON-Viewer, MIT).
 #include "TreeViewCtrl.h"
 #include <string>

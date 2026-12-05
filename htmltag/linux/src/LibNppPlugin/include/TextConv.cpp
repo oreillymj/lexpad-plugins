@@ -5,7 +5,7 @@
 
   Copyright (c) 2024 Robert Di Pardo <dipardo.r@gmail.com>
 
-  Notepad++ for Linux: replaces upstream's TextConv.cpp. The plugin treats wide strings as UTF-16
+  NotepadPP_Linux: replaces upstream's TextConv.cpp. The plugin treats wide strings as UTF-16
   (as wchar_t is on Windows): characters past U+FFFF are surrogate pairs, which its encoders and
   decoders handle. wchar_t is 32 bits on Linux, so the conversions here produce and read UTF-16
   code units, keeping that behaviour. Every code page is UTF-8 here (the editor's documents are).

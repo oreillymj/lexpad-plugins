@@ -1,4 +1,4 @@
-// XML Tools for Notepad++ for Linux: XPath expression evaluation window (GTK), same interface as
+// XML Tools for NotepadPP_Linux: XPath expression evaluation window (GTK), same interface as
 // upstream's CXPathEvalDlg (it stays open, so expressions can be re-evaluated while editing).
 #pragma once
 #include "StdAfx.h"

@@ -1,4 +1,4 @@
-// JsonTools for Notepad++ for Linux: the docked JSON tree viewer and error list.
+// JsonTools for NotepadPP_Linux: the docked JSON tree viewer and error list.
 #include "jt_plugin.h"
 #include "remespath.h"
 

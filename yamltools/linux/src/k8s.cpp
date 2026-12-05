@@ -1,4 +1,4 @@
-// YAML Tools for Notepad++ for Linux: Kubernetes manifest checks (see k8s.h).
+// YAML Tools for NotepadPP_Linux: Kubernetes manifest checks (see k8s.h).
 #include "k8s.h"
 #include "json_parser.h"
 #include "schema_validator.h"

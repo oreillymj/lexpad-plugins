@@ -1,5 +1,5 @@
 /*
- * ComparePlus for Notepad++ for Linux: "Git Diff since Commit" dialog (GTK).
+ * ComparePlus for NotepadPP_Linux: "Git Diff since Commit" dialog (GTK).
  * Based on ComparePlus's Win32 GitCommitDialog.cpp (Copyright (C) 2016-2026 Pavel Nedev, GPL-3.0-or-later).
  */
 #include "GitCommitDialog.h"

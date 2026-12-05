@@ -1,6 +1,6 @@
 name: Build
 
-# Builds these plugins into Notepad++ for Linux: checks out the linux-port branch of the
+# Builds these plugins into NotepadPP_Linux: checks out the linux-port branch of the
 # notepad-plus-plus repository under the same account, puts this commit in its linux/plugins
 # (instead of the commit the submodule points to) and builds the all-in-one .deb and a Fedora RPM.
 # The released packages come from the notepad-plus-plus repository (Linux_packages workflow).
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
 
     steps:
-    - name: Checkout Notepad++ for Linux
+    - name: Checkout NotepadPP_Linux
       uses: actions/checkout@v7
       with:
         repository: ${{ env.NPP_REPOSITORY }}
@@ -42,7 +42,7 @@ jobs:
       run: |
         sudo apt-get install -y --no-install-recommends xvfb ./linux/build/*.deb
         packaged=$(dpkg-deb --contents linux/build/*.deb | grep -c '\.so$')
-        xvfb-run -a sh -c 'NPP_DEBUG=1 timeout 10 notepad++' > run.log 2>&1 || true
+        xvfb-run -a sh -c 'NPP_DEBUG=1 timeout 10 notepadpp-linux' > run.log 2>&1 || true
         grep '^plugin:' run.log || true
         loaded=$(grep -c '^plugin:' run.log || true)
         echo "plugins packaged: $packaged, loaded: $loaded"

@@ -1,4 +1,4 @@
-// YAML Tools for Notepad++ for Linux: YAML loading (see yaml_doc.h).
+// YAML Tools for NotepadPP_Linux: YAML loading (see yaml_doc.h).
 #include "yaml_doc.h"
 #include <yaml.h>
 #include <glib.h>

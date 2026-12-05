@@ -1,4 +1,4 @@
-// HTML Tag for Notepad++ for Linux: Win32 pieces upstream uses that the plugin SDK's stand-ins
+// HTML Tag for NotepadPP_Linux: Win32 pieces upstream uses that the plugin SDK's stand-ins
 // don't provide (included before every source file).
 #pragma once
 #include <windows.h>

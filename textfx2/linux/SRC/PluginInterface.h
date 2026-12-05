@@ -1,4 +1,4 @@
-// TextFX2 for Notepad++ for Linux: the plugin's PluginInterface.h macros (NPPTEXT, NPPCHAR,
+// TextFX2 for NotepadPP_Linux: the plugin's PluginInterface.h macros (NPPTEXT, NPPCHAR,
 // PFUNCPLUGINCMD...) on top of the SDK's Notepad++/Scintilla headers.
 #ifndef PLUGININTERFACE_H
 #define PLUGININTERFACE_H

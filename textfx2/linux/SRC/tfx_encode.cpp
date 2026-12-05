@@ -1,4 +1,4 @@
-// TextFX2 for Notepad++ for Linux: TextFX Tools > UUencode and Base64 Encode... (additions to the
+// TextFX2 for NotepadPP_Linux: TextFX Tools > UUencode and Base64 Encode... (additions to the
 // Linux build; upstream TextFX only has the decoders).
 //
 // UUencode produces exactly what `uuencode FILE NAME` (GNU sharutils) writes: a "begin MODE NAME"

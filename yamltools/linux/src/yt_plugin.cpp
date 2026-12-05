@@ -1,4 +1,4 @@
-// YAML Tools for Notepad++ for Linux: the plugin (menu, results panel, settings).
+// YAML Tools for NotepadPP_Linux: the plugin (menu, results panel, settings).
 // Lints YAML with yamllint's default rules, checks Kubernetes manifests (one resource per
 // "---" document) including JSON Schema validation with downloaded schemas, fixes base64
 // values that are wrapped across lines, and re-indents YAML.
@@ -432,7 +432,7 @@ void cmdAbout()
 		"YAML linting with yamllint's default rules, Kubernetes manifest checks (each \"---\" document is a "
 		"resource) with JSON Schema validation against the Kubernetes schemas (yannh/kubernetes-json-schema) and "
 		"the CRDs catalog (datreeio/CRDs-catalog), fixing base64 values wrapped across lines, and re-indenting.\n\n"
-		"Written for Notepad++ for Linux. Uses libyaml (MIT) and the JsonTools engine (Apache-2.0).");
+		"Written for NotepadPP_Linux. Uses libyaml (MIT) and the JsonTools engine (Apache-2.0).");
 	gtk_dialog_run(GTK_DIALOG(d));
 	gtk_widget_destroy(d);
 }

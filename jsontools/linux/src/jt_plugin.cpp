@@ -1,4 +1,4 @@
-// JsonTools for Notepad++ for Linux: plugin interface, menu commands, settings, editor access.
+// JsonTools for NotepadPP_Linux: plugin interface, menu commands, settings, editor access.
 #include "jt_plugin.h"
 #include "remespath.h"
 #include "schema_validator.h"

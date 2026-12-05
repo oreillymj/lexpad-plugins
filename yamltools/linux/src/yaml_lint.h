@@ -1,4 +1,4 @@
-// YAML Tools for Notepad++ for Linux: a YAML linter with yamllint's default rules and messages
+// YAML Tools for NotepadPP_Linux: a YAML linter with yamllint's default rules and messages
 // (https://github.com/adrienverge/yamllint, "default" configuration): anchors, braces, brackets,
 // colons, commas, comments, comments-indentation, document-start, empty-lines, hyphens,
 // indentation, key-duplicates, line-length, new-line-at-end-of-file, new-lines,

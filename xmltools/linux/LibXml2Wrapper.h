@@ -1,4 +1,4 @@
-// XML Tools for Notepad++ for Linux: XmlWrapperInterface implemented with libxml2 + libxslt,
+// XML Tools for NotepadPP_Linux: XmlWrapperInterface implemented with libxml2 + libxslt,
 // replacing the MSXML wrapper (same capabilities: syntax check, DTD/XSD validation, XPath
 // evaluation, XSL transformation; errors with line/column positions).
 // The text handed to the wrapper is the editor's buffer, which is always UTF-8 here.

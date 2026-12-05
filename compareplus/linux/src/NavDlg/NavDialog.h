@@ -1,5 +1,5 @@
 /*
- * ComparePlus for Notepad++ for Linux: Navigation bar (GTK, docked on the right).
+ * ComparePlus for NotepadPP_Linux: Navigation bar (GTK, docked on the right).
  * Drawing, scaling, scrolling and click-to-navigate logic follow ComparePlus's Win32 NavDialog
  * (Copyright (C) 2016-2026 Pavel Nedev, GPL-3.0-or-later); the panel is a GtkDrawingArea with
  * a GtkScrollbar, docked through NPPM_DMMREGASDCKDLG.

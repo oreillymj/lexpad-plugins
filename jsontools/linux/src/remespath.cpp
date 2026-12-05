@@ -1,4 +1,4 @@
-// JsonTools for Notepad++ for Linux: RemesPath lexer, parser and evaluator (see remespath.h).
+// JsonTools for NotepadPP_Linux: RemesPath lexer, parser and evaluator (see remespath.h).
 #include "remespath_internal.h"
 #include "json_parser.h"
 #include <glib.h>

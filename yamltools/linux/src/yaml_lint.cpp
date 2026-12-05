@@ -1,4 +1,4 @@
-// YAML Tools for Notepad++ for Linux: yamllint's default rules (see yaml_lint.h).
+// YAML Tools for NotepadPP_Linux: yamllint's default rules (see yaml_lint.h).
 // The rules follow yamllint's own implementations (token-based rules use libyaml's tokens, as
 // yamllint uses PyYAML's), with the same messages and positions.
 #include "yaml_lint.h"

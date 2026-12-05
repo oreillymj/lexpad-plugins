@@ -1,6 +1,6 @@
-# Notepad++ for Linux: plugins
+# NotepadPP_Linux: plugins
 
-Native Linux (GTK 3) ports of Notepad++ plugins, for the Linux port of Notepad++ in the
+Native Linux (GTK 3) ports of Notepad++ plugins, for NotepadPP_Linux, the Linux editor derived from Notepad++ in the
 `linux/` folder of the notepad-plus-plus repository. This repository is that folder's
 `plugins` submodule: the editor builds without it, and with it the packages bundle the plugins.
 
@@ -46,8 +46,8 @@ Plugins › Installed Plugins... lists what was loaded.
 Porting another plugin: copy `indentbyfold/build.sh`, point it at the plugin's repository,
 replace the plugin's bundled copies of the Notepad++ headers with forwarders to the SDK ones (as
 the existing scripts do), and rewrite any Win32 dialogs in GTK (`GTK_WINDOW(nppData._nppHandle)` is
-the editor window). `NPP_DEBUG=1 notepad++` prints the plugins and commands that were loaded, and
-`NPP_RUN_PLUGIN_CMD="Plugin/Item" notepad++ file` runs a plugin command after start-up.
+the editor window). `NPP_DEBUG=1 notepadpp-linux` prints the plugins and commands that were loaded, and
+`NPP_RUN_PLUGIN_CMD="Plugin/Item" notepadpp-linux file` runs a plugin command after start-up.
 
 ## Building
 

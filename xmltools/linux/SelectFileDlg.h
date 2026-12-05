@@ -1,4 +1,4 @@
-// XML Tools for Notepad++ for Linux: XML schema selection (GTK), same interface as upstream's CSelectFileDlg.
+// XML Tools for NotepadPP_Linux: XML schema selection (GTK), same interface as upstream's CSelectFileDlg.
 #pragma once
 #include "StdAfx.h"
 

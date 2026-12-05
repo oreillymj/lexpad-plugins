@@ -1,3 +1,3 @@
-// XML Tools for Notepad++ for Linux: replaced by GTK dialogs (GtkDialogs.h).
+// XML Tools for NotepadPP_Linux: replaced by GTK dialogs (GtkDialogs.h).
 #pragma once
 #include "GtkDialogs.h"

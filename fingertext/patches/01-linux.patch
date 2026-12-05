@@ -82,7 +82,7 @@ diff -ru ft-a/PluginDefinition.cpp ft-b/PluginDefinition.cpp
  {
 -    //TODO: cater the problem that the path can have spaces..... as shown in the security remarks in http://msdn.microsoft.com/en-us/library/ms682425%28v=vs.85%29.aspx
 -
-+    // Notepad++ for Linux: the command runs through /bin/sh (CreateProcess and pipes upstream);
++    // NotepadPP_Linux: the command runs through /bin/sh (CreateProcess and pipes upstream);
 +    // without SILENT: its output replaces the hotspot
      int triggerPos = strlen(hotSpotText)+firstPos;
      ::SendScintilla(SCI_SETSEL,firstPos,triggerPos);
@@ -424,7 +424,7 @@ diff -ru ft-a/PluginDefinition.cpp ft-b/PluginDefinition.cpp
 -    ZeroMemory(&kb, sizeof(KEYBDINPUT));
 -    ZeroMemory(&input, sizeof(INPUT));
 -    return;
-+    // Notepad++ for Linux: programs cannot send keystrokes to other windows (Wayland), so key
++    // NotepadPP_Linux: programs cannot send keystrokes to other windows (Wayland), so key
 +    // hotspots do nothing
  }
  
@@ -530,7 +530,7 @@ diff -ru ft-a/PluginDefinition.cpp ft-b/PluginDefinition.cpp
 -    if (hRequest) WinHttpCloseHandle(hRequest);
 -    if (hConnect) WinHttpCloseHandle(hConnect);
 -    if (hSession) WinHttpCloseHandle(hSession);
-+    // Notepad++ for Linux: the curl command fetches http://server/request (WinHTTP upstream)
++    // NotepadPP_Linux: the curl command fetches http://server/request (WinHTTP upstream)
 +    if (!ft_http_to_file(server, request, pathWide)) showMessageBox(TEXT("Error has occurred."));
  }
  
@@ -562,7 +562,7 @@ diff -ru ft-a/PluginDefinition.cpp ft-b/PluginDefinition.cpp
  {
 -	hook = NULL;
 -	hook = SetWindowsHookEx(WH_KEYBOARD,KeyboardProc,(HINSTANCE)g_hModule,::GetCurrentThreadId());
-+    // Notepad++ for Linux: Tab reaches FingerText through its menu shortcut (which the editor
++    // NotepadPP_Linux: Tab reaches FingerText through its menu shortcut (which the editor
 +    // runs only while a document has the focus), so the compatibility hook is not needed
  }
  

@@ -117,7 +117,7 @@ License: GPL-3+ and GPL-2+
 
 Files: usr/lib/notepadpp-linux/plugins/JsonTools/*
 Copyright: 2022-2026 Mark Johnston Olson (molsonkiko), JsonTools;
- Notepad++ Linux port (C++ reimplementation)
+ NotepadPP_Linux (C++ reimplementation)
 Source: https://github.com/molsonkiko/JsonToolsNppPlugin
 License: Apache-2.0
  The JsonTools plugin for Linux is a C++ reimplementation of JsonTools, which
@@ -126,7 +126,7 @@ License: Apache-2.0
  License can be found in "/usr/share/common-licenses/Apache-2.0".
 
 Files: usr/lib/notepadpp-linux/plugins/YamlTools/*
-Copyright: Notepad++ Linux port (YAML Tools);
+Copyright: NotepadPP_Linux (YAML Tools);
  2022-2026 Mark Johnston Olson (JsonTools, whose reimplemented engine it uses);
  2006-2016 Kirill Simonov, 2017-2020 Ingy döt Net (libyaml)
 Source: https://github.com/yaml/libyaml
@@ -164,7 +164,7 @@ License: MPL-2.0 and MIT
  MIT license (see above).
 
 Files: usr/lib/notepadpp-linux/plugins/MultiClipboard/*
-Copyright: 2009 LoonyChewy (MultiClipboard); Notepad++ Linux port (GTK version)
+Copyright: 2009 LoonyChewy (MultiClipboard); NotepadPP_Linux (GTK version)
 Source: https://sourceforge.net/projects/npp-plugins/files/MultiClipboard/
 License: GPL-2+
  MultiClipboard for Linux is a GTK reimplementation of MultiClipboard 2.1,
@@ -174,7 +174,7 @@ License: GPL-2+
 
 Files: usr/lib/notepadpp-linux/plugins/FingerText/*
 Copyright: 2010-2023 Tom Lam (FingerText, DuckEval); D. Richard Hipp and
- others (SQLite, public domain); Notepad++ Linux port (GTK dialogs and Linux
+ others (SQLite, public domain); NotepadPP_Linux (GTK dialogs and Linux
  changes)
 Source: https://github.com/erinata/FingerText
 License: MIT and public-domain

@@ -1,5 +1,5 @@
 /*
- * ComparePlus for Notepad++ for Linux: Settings dialog (GTK).
+ * ComparePlus for NotepadPP_Linux: Settings dialog (GTK).
  * Settings, value limits and Reset defaults as in ComparePlus's Win32 SettingsDialog.cpp
  * (Copyright (C) 2016-2026 Pavel Nedev, GPL-3.0-or-later).
  */

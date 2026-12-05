@@ -1,4 +1,4 @@
-// FingerText for Notepad++ for Linux: the SnippetDock, a GTK panel with the interface of
+// FingerText for NotepadPP_Linux: the SnippetDock, a GTK panel with the interface of
 // upstream's Win32 DockingDlg (linux/ft_dialogs.cpp).
 #ifndef SNIPPET_DOCK_H
 #define SNIPPET_DOCK_H

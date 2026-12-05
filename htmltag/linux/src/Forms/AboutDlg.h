@@ -1,5 +1,5 @@
 /*
-  HTML Tag for Notepad++ for Linux: replaces upstream's Win32 About dialog with a GTK one
+  HTML Tag for NotepadPP_Linux: replaces upstream's Win32 About dialog with a GTK one
   (same interface as upstream's AboutDlg).
   This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
 */
