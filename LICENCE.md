@@ -61,7 +61,7 @@ that of the JsonTools engine it includes).
 ## Notepad++
 
 The plugins are built against the plugin SDK of
-[Lexpad](https://github.com/oreillymj/lexpad/tree/linux-port), which
+[Lexpad](https://github.com/oreillymj/lexpad), which
 includes Notepad++'s plugin headers. Notepad++ is Copyright © Don Ho and the Notepad++
 contributors and is distributed under the GNU General Public License, version 3 or later.
 

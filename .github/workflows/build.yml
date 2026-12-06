@@ -1,6 +1,6 @@
 name: Build
 
-# Builds these plugins into Lexpad: checks out the linux-port branch of the
+# Builds these plugins into Lexpad: checks out the main branch of the
 # lexpad repository under the same account, puts this commit in its linux/plugins
 # (instead of the commit the submodule points to) and builds the all-in-one .deb and a Fedora RPM.
 # The released packages come from the lexpad repository (Linux_packages workflow).
@@ -11,7 +11,7 @@ on:
 
 env:
   NPP_REPOSITORY: ${{ github.repository_owner }}/lexpad
-  NPP_BRANCH: linux-port
+  NPP_BRANCH: main
   BUILD_DEPS: build-essential pkg-config libgtk-3-dev imagemagick git cmake libpcre2-dev patch
 
 jobs:

@@ -5,7 +5,7 @@
 > Please don't report problems with it to them.**
 
 Native Linux (GTK 3) ports of [upstream editor](https://github.com/notepad-plus-plus/notepad-plus-plus) plugins, for Lexpad, the Linux
-editor in the `linux/` folder of the [Lexpad repository](https://github.com/oreillymj/lexpad/tree/linux-port). This repository is that folder's
+editor in the `linux/` folder of the [Lexpad repository](https://github.com/oreillymj/lexpad). This repository is that folder's
 `plugins` submodule: the editor builds without it, and with it the packages bundle the plugins.
 
 ## How the ports work
@@ -72,7 +72,7 @@ Outside a lexpad checkout, set `NPP_LINUX` to one's `linux/` folder (see `common
 `copyright` holds the plugins' licence paragraphs; the editor's package build appends them to
 its own when it bundles the plugins.
 
-The `Build` workflow (`.github/workflows/build.yml`) builds each commit into the `linux-port`
+The `Build` workflow (`.github/workflows/build.yml`) builds each commit into the `main`
 branch of the `lexpad` repository under the same GitHub account: it makes the `.deb`,
 installs it and checks every plugin loads, then builds a Fedora RPM. After changing the plugins,
 update the submodule in that branch (`git -C linux/plugins pull && git add linux/plugins`) so its
