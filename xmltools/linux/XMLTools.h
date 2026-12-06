@@ -1,4 +1,4 @@
-// XML Tools for NotepadPP_Linux: main plugin header (upstream's XMLTools.h without the MFC
+// XML Tools for Lexpad: main plugin header (upstream's XMLTools.h without the MFC
 // application class).
 #pragma once
 

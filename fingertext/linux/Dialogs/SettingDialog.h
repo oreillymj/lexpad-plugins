@@ -1,4 +1,4 @@
-// FingerText for NotepadPP_Linux: upstream's settings dialog is an unfinished placeholder
+// FingerText for Lexpad: upstream's settings dialog is an unfinished placeholder
 // (a "Testing" label behind a developer menu item that is not shown here); settings are edited
 // in FingerText.ini (Plugins > FingerText > Settings), as upstream does.
 #ifndef SETTING_DLG_H

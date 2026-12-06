@@ -1,5 +1,5 @@
 #!/bin/bash
-# YAML Tools: a NotepadPP_Linux plugin (no upstream; written for this port), in linux/src:
+# YAML Tools: a Lexpad plugin (no upstream; written for this port), in linux/src:
 #   yaml_doc   - YAML (libyaml) to JsonTools' JSON nodes, per "---" document, with positions
 #   yaml_lint  - yamllint's default rules and messages (checked against yamllint, tests/)
 #   k8s        - Kubernetes checks, schema download/cache, base64 fixes

@@ -1,4 +1,4 @@
-// FingerText for NotepadPP_Linux: included before every source file. Win32 and MSVC pieces
+// FingerText for Lexpad: included before every source file. Win32 and MSVC pieces
 // the engine uses that the plugin SDK's stand-ins don't provide (implemented in ft_win32.cpp).
 #pragma once
 #include <windows.h>

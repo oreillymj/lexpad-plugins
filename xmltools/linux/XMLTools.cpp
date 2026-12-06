@@ -1,4 +1,4 @@
-// XML Tools for NotepadPP_Linux: plugin entry points and Notepad++ event handling.
+// XML Tools for Lexpad: plugin entry points and Notepad++ event handling.
 // Event handling, configuration and menu set-up as in upstream's XMLTools.cpp (by Nicolas Crittin,
 // GPL-3.0-or-later); without the MFC application object, COM initialisation, toolbar icons and
 // the Windows keyboard hook (Escape to clear errors).

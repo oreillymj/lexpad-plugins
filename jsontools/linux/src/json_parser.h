@@ -1,4 +1,4 @@
-// JsonTools for NotepadPP_Linux: lenient JSON / JSON5 / JSON Lines parser with lint.
+// JsonTools for Lexpad: lenient JSON / JSON5 / JSON Lines parser with lint.
 // Reimplements JsonTools' JsonParser (Apache-2.0): the same tolerated extensions, severities
 // and messages. Positions are byte offsets in the UTF-8 text (= Scintilla positions).
 #pragma once

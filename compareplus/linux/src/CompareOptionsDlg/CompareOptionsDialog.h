@@ -1,5 +1,5 @@
 /*
- * ComparePlus for NotepadPP_Linux: Compare Options dialog (GTK), same options and behaviour
+ * ComparePlus for Lexpad: Compare Options dialog (GTK), same options and behaviour
  * as ComparePlus's Win32 dialog (Copyright (C) 2016-2026 Pavel Nedev, GPL-3.0-or-later).
  */
 #pragma once

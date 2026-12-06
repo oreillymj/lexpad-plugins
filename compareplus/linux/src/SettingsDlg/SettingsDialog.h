@@ -1,5 +1,5 @@
 /*
- * ComparePlus for NotepadPP_Linux: Settings dialog (GTK). Same settings, limits and Reset
+ * ComparePlus for Lexpad: Settings dialog (GTK). Same settings, limits and Reset
  * defaults as ComparePlus's Win32 dialog (Copyright (C) 2016-2026 Pavel Nedev, GPL-3.0-or-later).
  * The toolbar section is left out: this port of Notepad++ has no plugin toolbar icons.
  */

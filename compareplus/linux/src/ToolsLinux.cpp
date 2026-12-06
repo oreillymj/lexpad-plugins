@@ -1,5 +1,5 @@
 /*
- * ComparePlus for NotepadPP_Linux: GTK versions of the Windows-only helpers in Tools.cpp
+ * ComparePlus for Lexpad: GTK versions of the Windows-only helpers in Tools.cpp
  * (clipboard, file dialogs, dialog text/font helpers) and a system library finder used to load
  * libgit2 and libsqlite3 instead of the git2.dll / sqlite3.dll shipped with the Windows plugin.
  * This program is free software; you can redistribute it and/or modify it under the terms of the

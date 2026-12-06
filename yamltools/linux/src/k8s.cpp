@@ -1,4 +1,4 @@
-// YAML Tools for NotepadPP_Linux: Kubernetes manifest checks (see k8s.h).
+// YAML Tools for Lexpad: Kubernetes manifest checks (see k8s.h).
 #include "k8s.h"
 #include "json_parser.h"
 #include "schema_validator.h"
@@ -424,7 +424,7 @@ JP SchemaStore::get(const std::string& apiVersion, const std::string& kind, std:
 	g_free(lk);
 	static const std::set<std::string> builtinGroups = { "", "apps", "batch", "autoscaling", "policy", "extensions" };
 	bool builtin = builtinGroups.count(group) || (group.size() > 7 && group.compare(group.size() - 7, 7, ".k8s.io") == 0);
-	std::string root = expandHome(cacheDir.empty() ? (g_getenv("NPP_HOME") && *g_getenv("NPP_HOME") ? std::string(g_getenv("NPP_HOME")) : std::string(g_get_home_dir()) + "/.notepadpp-linux") + "/cache/yaml-tools/schemas" : cacheDir);
+	std::string root = expandHome(cacheDir.empty() ? (g_getenv("NPP_HOME") && *g_getenv("NPP_HOME") ? std::string(g_getenv("NPP_HOME")) : std::string(g_get_home_dir()) + "/.lexpad") + "/cache/yaml-tools/schemas" : cacheDir);
 	std::vector<std::pair<std::string, std::string>> tries;   // url, cache file
 	if (builtin) {
 		std::string dir = (k8sVersion.empty() ? "master" : k8sVersion) + "-standalone" + (strict ? "-strict" : "");
@@ -465,7 +465,7 @@ void SchemaStore::clearCache()
 {
 	mem_.clear();
 	missing_.clear();
-	std::string root = expandHome(cacheDir.empty() ? (g_getenv("NPP_HOME") && *g_getenv("NPP_HOME") ? std::string(g_getenv("NPP_HOME")) : std::string(g_get_home_dir()) + "/.notepadpp-linux") + "/cache/yaml-tools/schemas" : cacheDir);
+	std::string root = expandHome(cacheDir.empty() ? (g_getenv("NPP_HOME") && *g_getenv("NPP_HOME") ? std::string(g_getenv("NPP_HOME")) : std::string(g_get_home_dir()) + "/.lexpad") + "/cache/yaml-tools/schemas" : cacheDir);
 	// remove the cached files (two or three levels: <dir>/<file>, crds/<group>/<file>)
 	std::function<void(const std::string&)> rm = [&](const std::string& d) {
 		GDir* dir = g_dir_open(d.c_str(), 0, nullptr);

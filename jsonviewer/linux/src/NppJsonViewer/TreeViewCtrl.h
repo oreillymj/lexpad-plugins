@@ -1,4 +1,4 @@
-// JSON Viewer for NotepadPP_Linux: the JSON tree, as a GtkTreeView.
+// JSON Viewer for Lexpad: the JSON tree, as a GtkTreeView.
 // Same interface and node semantics as the Win32 TreeViewCtrl (HTREEITEM handles, node text
 // "key : value", array/object nodes suffixed with "[n]" / "{n}", LPARAM = Position*).
 // Nodes are kept in memory while the parser inserts them and copied into the GtkTreeStore in one

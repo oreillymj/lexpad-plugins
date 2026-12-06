@@ -1,4 +1,4 @@
-// XML Tools for NotepadPP_Linux: Report helper class. Same behaviour as upstream's Report.cpp
+// XML Tools for Lexpad: Report helper class. Same behaviour as upstream's Report.cpp
 // (by Nicolas Crittin, GPL-3.0-or-later) for messages, the error log and trimming; conversions use
 // UTF-8 <-> UTF-32 (GLib) because wchar_t is 32-bit and Scintilla text is UTF-8 here.
 #include "StdAfx.h"

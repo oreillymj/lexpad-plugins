@@ -1,4 +1,4 @@
-// JsonTools for NotepadPP_Linux: plugin interface, menu commands, settings, editor access.
+// JsonTools for Lexpad: plugin interface, menu commands, settings, editor access.
 #include "jt_plugin.h"
 #include "remespath.h"
 #include "schema_validator.h"
@@ -36,7 +36,7 @@ std::string configPath()
 	wchar_t dir[1024] = {};
 	::SendMessage(g_npp._nppHandle, NPPM_GETPLUGINSCONFIGDIR, 1024, reinterpret_cast<LPARAM>(dir));
 	std::string d = toUtf8(dir);
-	if (d.empty()) d = (g_getenv("NPP_HOME") && *g_getenv("NPP_HOME") ? std::string(g_getenv("NPP_HOME")) : std::string(g_get_home_dir()) + "/.notepadpp-linux") + "/plugins/config";
+	if (d.empty()) d = (g_getenv("NPP_HOME") && *g_getenv("NPP_HOME") ? std::string(g_getenv("NPP_HOME")) : std::string(g_get_home_dir()) + "/.lexpad") + "/plugins/config";
 	g_mkdir_with_parents(d.c_str(), 0755);
 	return d + "/JsonTools.ini";
 }

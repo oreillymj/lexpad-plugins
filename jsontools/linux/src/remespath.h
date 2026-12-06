@@ -1,4 +1,4 @@
-// JsonTools for NotepadPP_Linux: RemesPath query language.
+// JsonTools for Lexpad: RemesPath query language.
 // A C++ reimplementation of JsonTools' RemesPath (molsonkiko/JsonToolsNppPlugin, Apache-2.0),
 // following its documentation (docs/RemesPath.md) and checked against its unit tests: indexing,
 // slicing, recursive search, boolean indexing, vectorized arithmetic, projections, f-strings,

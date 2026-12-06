@@ -1,4 +1,4 @@
-// JsonTools for NotepadPP_Linux: JSON node model.
+// JsonTools for Lexpad: JSON node model.
 // A C++ reimplementation of JsonTools' JNode/JArray/JObject (molsonkiko/JsonToolsNppPlugin,
 // Apache-2.0): the same types, equality and ordering rules, and the same text formats
 // (compact, minimal-whitespace, Google/Whitesmith/PPrint pretty-printing).

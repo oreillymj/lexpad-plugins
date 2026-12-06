@@ -1,5 +1,5 @@
 /*
- * ComparePlus for NotepadPP_Linux: Diffs Visual Filters dialog (GTK).
+ * ComparePlus for Lexpad: Diffs Visual Filters dialog (GTK).
  * Check-box logic as in ComparePlus's Win32 VisualFiltersDialog.cpp
  * (Copyright (C) 2016-2026 Pavel Nedev, GPL-3.0-or-later).
  */

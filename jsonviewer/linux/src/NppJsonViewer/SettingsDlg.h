@@ -1,4 +1,4 @@
-// JSON Viewer for NotepadPP_Linux: settings dialog (GTK), same options as the Win32 one.
+// JSON Viewer for Lexpad: settings dialog (GTK), same options as the Win32 one.
 #pragma once
 #include <string>
 #include <memory>

@@ -1,4 +1,4 @@
-// JsonTools for NotepadPP_Linux: JSON to CSV (reimplements JsonTools' JsonTabularizer and
+// JsonTools for Lexpad: JSON to CSV (reimplements JsonTools' JsonTabularizer and
 // the parts of JsonSchemaMaker it relies on, Apache-2.0): the default / full-recursive /
 // no-recursion / stringify-iterables strategies and RFC 4180 CSV output.
 #pragma once

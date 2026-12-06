@@ -1,4 +1,4 @@
-// XML Tools for NotepadPP_Linux: GTK dialogs that are not tied to an upstream class.
+// XML Tools for Lexpad: GTK dialogs that are not tied to an upstream class.
 #pragma once
 
 namespace gtkdlg {

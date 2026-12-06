@@ -1,4 +1,4 @@
-// Datamodder File Tools for NotepadPP_Linux: settings and About dialogs in GTK.
+// Datamodder File Tools for Lexpad: settings and About dialogs in GTK.
 // Same pages, options, profiles and messages as the Win32 settings_dialog.cpp of
 // https://github.com/dm-utils/filetools (MIT licence); the profile JSON helpers are unchanged.
 #include <windows.h>

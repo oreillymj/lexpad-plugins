@@ -1,5 +1,5 @@
 /*
- * ComparePlus for NotepadPP_Linux: compare progress window (GTK).
+ * ComparePlus for Lexpad: compare progress window (GTK).
  * Phase arithmetic from ComparePlus's Win32 ProgressDlg.cpp
  * (Copyright (C) 2016-2026 Pavel Nedev, GPL-3.0-or-later).
  */

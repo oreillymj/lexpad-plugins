@@ -1,4 +1,4 @@
-// FingerText for NotepadPP_Linux: the Win32 pieces declared in fingertext_linux.h.
+// FingerText for Lexpad: the Win32 pieces declared in fingertext_linux.h.
 #include "PluginDefinition.h"
 #include <gtk/gtk.h>
 

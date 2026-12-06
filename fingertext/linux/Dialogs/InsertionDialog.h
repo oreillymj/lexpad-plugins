@@ -1,4 +1,4 @@
-// FingerText for NotepadPP_Linux: the snippet insertion dialog, a GTK window with the
+// FingerText for Lexpad: the snippet insertion dialog, a GTK window with the
 // interface of upstream's Win32 InsertionDlg (linux/ft_dialogs.cpp).
 #ifndef INSERTION_DLG_H
 #define INSERTION_DLG_H

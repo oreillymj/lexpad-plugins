@@ -1,4 +1,4 @@
-// XML Tools for NotepadPP_Linux: libxml2/libxslt implementation of XmlWrapperInterface.
+// XML Tools for Lexpad: libxml2/libxslt implementation of XmlWrapperInterface.
 // It follows the behaviour of upstream's MSXMLWrapper.cpp (by Nicolas Crittin, GPL-3.0-or-later):
 // same messages, the same handling of an active document that is itself the XSL stylesheet, the
 // same "name=value name2='value 2'" XSLT parameter syntax and the same XPath result columns.

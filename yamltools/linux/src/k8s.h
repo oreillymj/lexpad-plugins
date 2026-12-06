@@ -1,4 +1,4 @@
-// YAML Tools for NotepadPP_Linux: Kubernetes manifest checks.
+// YAML Tools for Lexpad: Kubernetes manifest checks.
 // Every document of a multi-document file ("---" separated, as kubectl apply takes them) is a
 // separate resource and is checked on its own; duplicates are found across documents.
 //   - structure: apiVersion, kind and metadata.name (or generateName) present; List items
@@ -29,7 +29,7 @@ struct Fix {
 
 class SchemaStore {
 public:
-	std::string cacheDir;            // e.g. ~/.notepadpp-linux/cache/yaml-tools/schemas
+	std::string cacheDir;            // e.g. ~/.lexpad/cache/yaml-tools/schemas
 	std::string k8sVersion = "master";   // "master" or e.g. "v1.31.0"
 	bool strict = true;
 	bool download = true;

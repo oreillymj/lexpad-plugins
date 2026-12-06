@@ -1,4 +1,4 @@
-// TextFX2 for NotepadPP_Linux: Win32 memory-handle and clipboard stand-ins (GTK clipboard).
+// TextFX2 for Lexpad: Win32 memory-handle and clipboard stand-ins (GTK clipboard).
 // The clipboard holds UTF-8 text (CF_TEXT); CF_UNICODETEXT is reported as unavailable so TextFX
 // uses its byte-oriented paths (Windows' UTF-16 wchar_t layout does not apply here). The
 // rectangular-selection marker format is remembered for the text TextFX itself put there.
@@ -350,7 +350,7 @@ const std::string& cfgDir()
 		wchar_t w[MAX_PATH] = { 0 };
 		if (g_nppData._nppHandle) SendMessageW(g_nppData._nppHandle, NPPM_GETPLUGINSCONFIGDIR, MAX_PATH, (LPARAM)w);
 		std::string base = U8(w);
-		if (base.empty()) base = (g_getenv("NPP_HOME") && *g_getenv("NPP_HOME") ? std::string(g_getenv("NPP_HOME")) : std::string(g_get_home_dir()) + "/.notepadpp-linux") + "/plugins/config";
+		if (base.empty()) base = (g_getenv("NPP_HOME") && *g_getenv("NPP_HOME") ? std::string(g_getenv("NPP_HOME")) : std::string(g_get_home_dir()) + "/.lexpad") + "/plugins/config";
 		g_cfgDir = base + "/TextFX2";
 	}
 	return g_cfgDir;

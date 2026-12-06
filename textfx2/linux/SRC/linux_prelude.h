@@ -1,4 +1,4 @@
-// TextFX2 for NotepadPP_Linux: force-included into every TextFX2 source.
+// TextFX2 for Lexpad: force-included into every TextFX2 source.
 // The ANSI ("A") Win32 calls TextFX uses, on top of the SDK's windows.h. The editor's text is
 // UTF-8, so the single-byte character functions only change ASCII letters (bytes >= 0x80 are
 // parts of UTF-8 sequences and must be left alone).

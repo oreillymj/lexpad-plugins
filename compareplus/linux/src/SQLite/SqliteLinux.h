@@ -1,5 +1,5 @@
 /*
- * ComparePlus for NotepadPP_Linux: SVN diff reads .svn/wc.db through SQLite's UTF-16 API
+ * ComparePlus for Lexpad: SVN diff reads .svn/wc.db through SQLite's UTF-16 API
  * (sqlite3_open16, sqlite3_prepare16_v2, sqlite3_column_text16) with wchar_t strings, which are
  * UTF-16 on Windows but UTF-32 on Linux. SqliteHelper.cpp resolves its entry points through
  * sqliteProc() instead of GetProcAddress(); for those three it returns wrappers that convert

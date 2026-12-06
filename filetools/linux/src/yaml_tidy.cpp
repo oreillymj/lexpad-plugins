@@ -1,4 +1,4 @@
-// NotepadPP_Linux: a replacement for Datamodder File Tools' yaml_tidy.cpp (same interface,
+// Lexpad: a replacement for Datamodder File Tools' yaml_tidy.cpp (same interface,
 // yaml_tidy.h). Re-indents block-style YAML so that it is valid and consistently indented:
 //   - indentation tabs become spaces (a tab advances to the next multiple of tab_width)
 //   - every nesting level is indent_step deeper than its parent

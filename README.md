@@ -1,11 +1,11 @@
-# NotepadPP_Linux: plugins
+# Lexpad: plugins
 
 > **Disclaimer: this project is not endorsed, supported or maintained in any way by the original
 > developers of the [upstream editor](https://github.com/notepad-plus-plus/notepad-plus-plus).
 > Please don't report problems with it to them.**
 
-Native Linux (GTK 3) ports of [upstream editor](https://github.com/notepad-plus-plus/notepad-plus-plus) plugins, for NotepadPP_Linux, the Linux
-editor in the `linux/` folder of the [NotepadPP_Linux repository](https://github.com/oreillymj/notepad-plus-plus/tree/linux-port). This repository is that folder's
+Native Linux (GTK 3) ports of [upstream editor](https://github.com/notepad-plus-plus/notepad-plus-plus) plugins, for Lexpad, the Linux
+editor in the `linux/` folder of the [Lexpad repository](https://github.com/oreillymj/lexpad/tree/linux-port). This repository is that folder's
 `plugins` submodule: the editor builds without it, and with it the packages bundle the plugins.
 
 ## How the ports work
@@ -13,7 +13,7 @@ editor in the `linux/` folder of the [NotepadPP_Linux repository](https://github
 Upstream editor's ([GitHub](https://github.com/notepad-plus-plus/notepad-plus-plus)) plugins are rebuilt from their own sources as Linux shared
 objects. A plugin keeps a compatible plugin interface (`setInfo`, `getFuncsArray`, `beNotified`, `messageProc`) and keeps
 talking to the editor with `SendMessage()` — `NPPM_*` to the editor's main window handle, `SCI_*` to Scintilla.
-The SDK (`linux/sdk/include` in the NotepadPP_Linux repository) provides a small `windows.h` stand-in plus the upstream editor's own `PluginInterface.h`,
+The SDK (`linux/sdk/include` in the Lexpad repository) provides a small `windows.h` stand-in plus the upstream editor's own `PluginInterface.h`,
 `Notepad_plus_msgs.h` and `menuCmdID.h`; the editor implements the messages and the few Win32 calls
 plugins use (`MessageBox`, `ShellExecute`, `MultiByteToWideChar`...). Win32 dialogs aren't emulated:
 those parts of a plugin are rewritten in GTK (`<name>/linux/`).
@@ -43,19 +43,19 @@ Docked panels (such as JSON Viewer's tree) open in a dock area to the left, righ
 editor, as the plugin requests; a panel's tab has a close button, and panels that were open when the
 editor was closed are reopened at the next start.
 
-Plugins are loaded from `~/.notepadpp-linux/plugins/<Name>/<Name>.so`, `~/.local/share/notepadpp-linux/plugins/<Name>/<Name>.so` (a user copy
-overrides the packaged one) and `/usr/lib/notepadpp-linux/plugins/<Name>/<Name>.so`.
+Plugins are loaded from `~/.lexpad/plugins/<Name>/<Name>.so`, `~/.local/share/lexpad/plugins/<Name>/<Name>.so` (a user copy
+overrides the packaged one) and `/usr/lib/lexpad/plugins/<Name>/<Name>.so`.
 Plugins › Installed Plugins... lists what was loaded.
 
 Porting another plugin: copy `indentbyfold/build.sh`, point it at the plugin's repository,
 replace the plugin's bundled copies of the upstream editor's headers with forwarders to the SDK ones (as
 the existing scripts do), and rewrite any Win32 dialogs in GTK (`GTK_WINDOW(nppData._nppHandle)` is
-the editor window). `NPP_DEBUG=1 notepadpp-linux` prints the plugins and commands that were loaded, and
-`NPP_RUN_PLUGIN_CMD="Plugin/Item" notepadpp-linux file` runs a plugin command after start-up.
+the editor window). `NPP_DEBUG=1 lexpad` prints the plugins and commands that were loaded, and
+`NPP_RUN_PLUGIN_CMD="Plugin/Item" lexpad file` runs a plugin command after start-up.
 
 ## Building
 
-From the notepad-plus-plus checkout (`git submodule update --init linux/plugins` first):
+From the lexpad checkout (`git submodule update --init linux/plugins` first):
 
 ```sh
 linux/build.sh              # the editor and the plugins
@@ -67,13 +67,13 @@ Each `<name>/build.sh` fetches the plugin's upstream source at a pinned commit (
 `linux/build/plugins-src/`, so the first build needs network access), applies
 `<name>/patches/*.patch`, overlays `<name>/linux/` and builds
 `linux/build/plugins/<Name>/<Name>.so`. EditorConfig also needs `cmake` and `libpcre2-dev`.
-Outside a notepad-plus-plus checkout, set `NPP_LINUX` to one's `linux/` folder (see `common.sh`).
+Outside a lexpad checkout, set `NPP_LINUX` to one's `linux/` folder (see `common.sh`).
 
 `copyright` holds the plugins' licence paragraphs; the editor's package build appends them to
 its own when it bundles the plugins.
 
 The `Build` workflow (`.github/workflows/build.yml`) builds each commit into the `linux-port`
-branch of the `notepad-plus-plus` repository under the same GitHub account: it makes the `.deb`,
+branch of the `lexpad` repository under the same GitHub account: it makes the `.deb`,
 installs it and checks every plugin loads, then builds a Fedora RPM. After changing the plugins,
 update the submodule in that branch (`git -C linux/plugins pull && git add linux/plugins`) so its
 packages include the change.

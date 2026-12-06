@@ -1,4 +1,4 @@
-// FingerText for NotepadPP_Linux: upstream's creation dialog is an unfinished placeholder
+// FingerText for Lexpad: upstream's creation dialog is an unfinished placeholder
 // (a "Static" label behind a developer menu item that is not shown here); snippets are created
 // with the SnippetDock's buttons and the snippet editor, as upstream does.
 #ifndef CREATION_DLG_H

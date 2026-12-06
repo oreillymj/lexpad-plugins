@@ -1,4 +1,4 @@
-// EditorConfig plugin for NotepadPP_Linux: GTK replacement for the Win32 About dialog.
+// EditorConfig plugin for Lexpad: GTK replacement for the Win32 About dialog.
 // This program is free software; you can redistribute it and/or modify it under the terms of the
 // GNU General Public License as published by the Free Software Foundation; either version 2 of
 // the License, or (at your option) any later version.

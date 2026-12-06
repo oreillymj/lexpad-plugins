@@ -4,7 +4,7 @@
  #include "yaml_tidy.h"
  #include "yaml_convert.h"
  #include "json_tools.h"
-+#include "json_reindent.h"   // NotepadPP_Linux: JSON re-indent
++#include "json_reindent.h"   // Lexpad: JSON re-indent
  #include "csv_tools.h"
  #include "parquet_tools.h"
  #include "settings.h"
@@ -13,7 +13,7 @@
  static ShortcutKey g_sk_tidy = { true, true, false, 'Y' };   // Ctrl+Alt+Y
  
 -static const int   NFUNCS = 38;
-+static const int   NFUNCS = 40;   // NotepadPP_Linux: +2 (YAML: Re-indent, JSON: Re-indent)
++static const int   NFUNCS = 40;   // Lexpad: +2 (YAML: Re-indent, JSON: Re-indent)
  static FuncItem    g_funcs[NFUNCS] = {};
  
  // g_funcs is a FLAT list (Notepad++ requires it). At NPPN_READY the plugin
@@ -22,7 +22,7 @@
  static std::string tidy_fn(const std::string& s) { return yaml_tidy(s, g_settings.tidy); }
  
 -static void cmd_tidy() { apply_transform(tidy_fn); }
-+// NotepadPP_Linux: Reindent / tidy re-indents JSON files as JSON (keeping every token and
++// Lexpad: Reindent / tidy re-indents JSON files as JSON (keeping every token and
 +// comment) and everything else as YAML; YAML > Re-indent and JSON > Re-indent pick explicitly.
 +static std::string json_reindent_fn(const std::string& s) {
 +    return json_reindent(s, g_settings.json_indent == JsonIndent::Four ? 4 : 2);

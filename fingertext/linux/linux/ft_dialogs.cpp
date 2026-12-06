@@ -1,4 +1,4 @@
-// FingerText for NotepadPP_Linux: the SnippetDock and the snippet insertion dialog in GTK,
+// FingerText for Lexpad: the SnippetDock and the snippet insertion dialog in GTK,
 // with upstream's class interfaces (Dialogs/SnippetDock.h, Dialogs/InsertionDialog.h) and the
 // same behaviour as upstream's Win32 dialog procedures (Dialogs/SnippetDock.cpp and
 // Dialogs/InsertionDialog.cpp): they call the same engine functions on the same events.

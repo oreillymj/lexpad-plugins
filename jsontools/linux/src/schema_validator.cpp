@@ -1,4 +1,4 @@
-// JsonTools for NotepadPP_Linux: JSON Schema validation (see schema_validator.h).
+// JsonTools for Lexpad: JSON Schema validation (see schema_validator.h).
 #include "schema_validator.h"
 #include <glib.h>
 #include <cmath>

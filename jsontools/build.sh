@@ -1,5 +1,5 @@
 #!/bin/bash
-# JsonTools (https://github.com/molsonkiko/JsonToolsNppPlugin) for NotepadPP_Linux.
+# JsonTools (https://github.com/molsonkiko/JsonToolsNppPlugin) for Lexpad.
 # Upstream is a C# (.NET Framework) plugin, so it is reimplemented in C++ here (linux/src):
 #   jnode, json_parser, remespath(_functions), schema_validator, tabularizer, yaml_dump: the JSON
 #     engine, checked against upstream's own unit tests (tests/, see tests/README.md);

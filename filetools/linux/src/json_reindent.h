@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 
-// NotepadPP_Linux addition to Datamodder File Tools: re-indents JSON (and JSONC / JSON5-ish
+// Lexpad addition to Datamodder File Tools: re-indents JSON (and JSONC / JSON5-ish
 // text) without re-serialising it. Every token is kept exactly as written - strings, numbers,
 // comments, key order - and only the whitespace between tokens is rewritten: one member per
 // line, `indent` spaces per level, ": " after keys, empty {} and [] kept together, comments

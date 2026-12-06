@@ -1,4 +1,4 @@
-// XML Tools for NotepadPP_Linux: the <direct.h> calls used to switch to the document's folder
+// XML Tools for Lexpad: the <direct.h> calls used to switch to the document's folder
 // (so relative schema/stylesheet paths resolve), on top of POSIX getcwd/chdir.
 #pragma once
 #include <unistd.h>

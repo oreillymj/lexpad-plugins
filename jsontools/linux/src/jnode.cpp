@@ -1,4 +1,4 @@
-// JsonTools for NotepadPP_Linux: JSON node model (see jnode.h).
+// JsonTools for Lexpad: JSON node model (see jnode.h).
 #include "jnode.h"
 #include <glib.h>
 #include <algorithm>

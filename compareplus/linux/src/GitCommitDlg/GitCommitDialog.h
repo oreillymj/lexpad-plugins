@@ -1,5 +1,5 @@
 /*
- * ComparePlus for NotepadPP_Linux: "Git Diff since Commit" dialog (GTK), same behaviour as
+ * ComparePlus for Lexpad: "Git Diff since Commit" dialog (GTK), same behaviour as
  * ComparePlus's Win32 dialog (Copyright (C) 2016-2026 Pavel Nedev, GPL-3.0-or-later).
  */
 #pragma once

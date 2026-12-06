@@ -1,4 +1,4 @@
-// YAML Tools for NotepadPP_Linux: the plugin (menu, results panel, settings).
+// YAML Tools for Lexpad: the plugin (menu, results panel, settings).
 // Lints YAML with yamllint's default rules, checks Kubernetes manifests (one resource per
 // "---" document) including JSON Schema validation with downloaded schemas, fixes base64
 // values that are wrapped across lines, and re-indents YAML.
@@ -53,7 +53,7 @@ std::string configPath()
 	wchar_t dir[1024] = {};
 	::SendMessage(g_npp._nppHandle, NPPM_GETPLUGINSCONFIGDIR, 1024, reinterpret_cast<LPARAM>(dir));
 	gchar* s = g_ucs4_to_utf8(reinterpret_cast<const gunichar*>(dir), -1, nullptr, nullptr, nullptr);
-	std::string d = s && *s ? s : (g_getenv("NPP_HOME") && *g_getenv("NPP_HOME") ? std::string(g_getenv("NPP_HOME")) : std::string(g_get_home_dir()) + "/.notepadpp-linux") + "/plugins/config";
+	std::string d = s && *s ? s : (g_getenv("NPP_HOME") && *g_getenv("NPP_HOME") ? std::string(g_getenv("NPP_HOME")) : std::string(g_get_home_dir()) + "/.lexpad") + "/plugins/config";
 	g_free(s);
 	g_mkdir_with_parents(d.c_str(), 0755);
 	return d + "/YamlTools.ini";
@@ -377,7 +377,7 @@ void cmdSettings()
 	check(k, r, "Validate against the Kubernetes schemas", &g_set.k8s.schemas);
 	check(k, r, "Strict schemas (unknown fields are errors)", &g_set.strict);
 	check(k, r, "Download schemas when needed (with curl)", &g_set.download,
-		"From github.com/yannh/kubernetes-json-schema and github.com/datreeio/CRDs-catalog, cached in ~/.notepadpp-linux/cache/yaml-tools");
+		"From github.com/yannh/kubernetes-json-schema and github.com/datreeio/CRDs-catalog, cached in ~/.lexpad/cache/yaml-tools");
 	check(k, r, "Look up custom resources in the CRDs catalog", &g_set.crdCatalog);
 	check(k, r, "Check names (RFC 1123)", &g_set.k8s.names);
 	check(k, r, "Check labels, selectors and annotations", &g_set.k8s.labels);
@@ -432,7 +432,7 @@ void cmdAbout()
 		"YAML linting with yamllint's default rules, Kubernetes manifest checks (each \"---\" document is a "
 		"resource) with JSON Schema validation against the Kubernetes schemas (yannh/kubernetes-json-schema) and "
 		"the CRDs catalog (datreeio/CRDs-catalog), fixing base64 values wrapped across lines, and re-indenting.\n\n"
-		"Written for NotepadPP_Linux. Uses libyaml (MIT) and the JsonTools engine (Apache-2.0).");
+		"Written for Lexpad. Uses libyaml (MIT) and the JsonTools engine (Apache-2.0).");
 	gtk_dialog_run(GTK_DIALOG(d));
 	gtk_widget_destroy(d);
 }

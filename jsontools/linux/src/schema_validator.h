@@ -1,4 +1,4 @@
-// JsonTools for NotepadPP_Linux: JSON Schema validation.
+// JsonTools for Lexpad: JSON Schema validation.
 // Covers what JsonTools' JsonSchemaValidator (Apache-2.0) does, with its messages where the
 // keywords overlap, and goes further so that real-world schemas (Kubernetes, OpenAPI-derived)
 // validate correctly: every applicable keyword is checked (not just one of enum/type/anyOf),

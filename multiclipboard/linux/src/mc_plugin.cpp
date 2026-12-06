@@ -1,4 +1,4 @@
-// MultiClipboard for NotepadPP_Linux (GTK), after LoonyChewy's MultiClipboard 2.1 for
+// MultiClipboard for Lexpad (GTK), after LoonyChewy's MultiClipboard 2.1 for
 // Notepad++ (GPL v2 or later): keeps the most recently copied texts and pastes them back.
 //
 //  - the list: text copied in Notepad++ and, optionally, in other programs (all of it, or only
@@ -110,7 +110,7 @@ std::string configDir()
 	std::string d = toUtf8(dir);
 	if (d.empty()) {
 		const char* h = g_getenv("NPP_HOME");
-		d = (h && *h ? std::string(h) : std::string(g_get_home_dir()) + "/.notepadpp-linux") + "/plugins/config";
+		d = (h && *h ? std::string(h) : std::string(g_get_home_dir()) + "/.lexpad") + "/plugins/config";
 	}
 	g_mkdir_with_parents(d.c_str(), 0755);
 	return d;
@@ -1033,7 +1033,7 @@ void cmdAbout()
 		"next one; releasing Ctrl keeps it.\n"
 		"Options: list size, text copied in other programs, auto copy of the selection, middle click "
 		"paste, keeping the list between sessions.\n\n"
-		"After MultiClipboard 2.1 for Notepad++ by LoonyChewy (GPL). NotepadPP_Linux version.");
+		"After MultiClipboard 2.1 for Notepad++ by LoonyChewy (GPL). Lexpad version.");
 	gtk_window_set_title(GTK_WINDOW(d), "About MultiClipboard");
 	gtk_dialog_run(GTK_DIALOG(d));
 	gtk_widget_destroy(d);

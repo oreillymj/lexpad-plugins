@@ -1,4 +1,4 @@
-// JSON Viewer for NotepadPP_Linux: settings dialog (GTK). Labels and settings as in JSON
+// JSON Viewer for Lexpad: settings dialog (GTK). Labels and settings as in JSON
 // Viewer's Win32 dialog (https://github.com/NPP-JSONViewer/JSON-Viewer, MIT licence).
 #include "SettingsDlg.h"
 #include <gtk/gtk.h>

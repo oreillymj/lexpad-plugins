@@ -1,7 +1,7 @@
 #!/bin/bash
-# HTML Tag (https://github.com/rdipardo/nppHTMLTag, MPL-2.0) for NotepadPP_Linux: tag
+# HTML Tag (https://github.com/rdipardo/nppHTMLTag, MPL-2.0) for Lexpad: tag
 # jumping and selection, HTML entity and Unicode escape encoding/decoding, entity and emoji
-# auto-completion. Upstream's C++ is built as it is against the Win32 stand-ins (the SDK in notepad-plus-plus linux/sdk);
+# auto-completion. Upstream's C++ is built as it is against the Win32 stand-ins (the SDK in lexpad linux/sdk);
 # patches/ adapt the paths, and linux/ replaces the About dialog (GTK) and the menu-language
 # lookup (the menus are English). SimpleIni (MIT, header-only) reads the entity lists.
 PLUGIN_NAME=HTMLTag

@@ -1,4 +1,4 @@
-// JsonTools for NotepadPP_Linux: JSON to YAML (see yaml_dump.h).
+// JsonTools for Lexpad: JSON to YAML (see yaml_dump.h).
 #include "yaml_dump.h"
 #include <glib.h>
 #include <cmath>

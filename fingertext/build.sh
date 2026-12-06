@@ -1,8 +1,8 @@
 #!/bin/bash
-# FingerText (https://github.com/erinata/FingerText, MIT) for NotepadPP_Linux: tab-triggered
+# FingerText (https://github.com/erinata/FingerText, MIT) for Lexpad: tab-triggered
 # snippets with hotspots, the SnippetDock, snippet insertion dialog and .ftd import/export.
 # Upstream's engine (PluginDefinition.cpp, config, DuckEval, its bundled SQLite) is built as it
-# is against the Win32 stand-ins (the SDK in notepad-plus-plus linux/sdk), with patches/ for the Linux differences; linux/
+# is against the Win32 stand-ins (the SDK in lexpad linux/sdk), with patches/ for the Linux differences; linux/
 # replaces the Win32 dialogs (SnippetDock, insertion, settings) with GTK ones of the same
 # interface, and adds the Win32 pieces the engine uses that the stand-ins lack.
 PLUGIN_NAME=FingerText

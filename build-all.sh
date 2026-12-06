@@ -1,8 +1,8 @@
 #!/bin/bash
-# Builds the NotepadPP_Linux plugins into <build>/plugins/<Name>/<Name>.so.
+# Builds the Lexpad plugins into <build>/plugins/<Name>/<Name>.so.
 # usage: build-all.sh [plugin-dir-name ...]     (default: every <name>/build.sh)
 # Each plugin's upstream source is fetched with git on first use (cached in <build>/plugins-src).
-# Run from a notepad-plus-plus checkout's linux/plugins submodule (the editor's Makefile does), or
+# Run from a lexpad checkout's linux/plugins submodule (the editor's Makefile does), or
 # set NPP_LINUX to that checkout's linux/ folder; see common.sh.
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)

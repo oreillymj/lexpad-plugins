@@ -1,5 +1,5 @@
 /*
-  HTML Tag for NotepadPP_Linux: the About dialog (GTK).
+  HTML Tag for Lexpad: the About dialog (GTK).
   This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
 */
 #include <gtk/gtk.h>
@@ -27,7 +27,7 @@ void AboutDlg::show() {
 		"Alt+Shift+J decode Unicode characters.\n\n"
 		"Entity and emoji lists: %s\nOptions (Unicode escape prefix): %s\n\n"
 		"Copyright (c) Robert Di Pardo and contributors, MPL-2.0.\n"
-		"github.com/rdipardo/nppHTMLTag. NotepadPP_Linux port.",
+		"github.com/rdipardo/nppHTMLTag. Lexpad port.",
 		entities.c_str(), options.c_str());
 	GtkWidget* d = gtk_message_dialog_new(parent, GTK_DIALOG_MODAL, GTK_MESSAGE_INFO, GTK_BUTTONS_OK,
 		"HTML Tag " HTMLTAG_LINUX_VERSION);

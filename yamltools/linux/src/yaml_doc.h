@@ -1,4 +1,4 @@
-// YAML Tools for NotepadPP_Linux: loading YAML (libyaml) into JsonTools' JSON nodes.
+// YAML Tools for Lexpad: loading YAML (libyaml) into JsonTools' JSON nodes.
 // Each document of a multi-document stream ("---" separated) is loaded separately, with byte
 // positions for every node, so problems can be reported per document and per line.
 // Plain scalars are resolved like Kubernetes' YAML library (YAML 1.1 rules, as go-yaml v2):

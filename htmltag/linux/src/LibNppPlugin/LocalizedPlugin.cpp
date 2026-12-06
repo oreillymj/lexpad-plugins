@@ -1,5 +1,5 @@
 /*
-  HTML Tag for NotepadPP_Linux: replaces upstream's LocalizedPlugin.cpp. The editor has no
+  HTML Tag for Lexpad: replaces upstream's LocalizedPlugin.cpp. The editor has no
   localisation file (nativeLang.xml), so the menus stay in English (the default language id).
   This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
 */
