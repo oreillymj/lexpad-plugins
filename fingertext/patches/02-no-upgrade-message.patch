@@ -1,0 +1,12 @@
+--- a/Config/PluginConfig.cpp	2026-12-07 18:11:43.548311885 +0000
++++ b/Config/PluginConfig.cpp	2026-12-07 18:11:43.670310563 +0000
+@@ -233,6 +233,9 @@
+ 
+ void PluginConfig::upgradeMessage()
+ {
++    // Linux: the message (shown in a new tab on the first start) is about upgrading from old
++    // Windows versions of the plugin, so it is not shown
++    return;
+     if (newUpdate)
+     {
+     //TODO: make better structure for welcometext. like one piece of string per version.
